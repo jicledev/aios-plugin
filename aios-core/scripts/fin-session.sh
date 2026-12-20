@@ -19,6 +19,7 @@ IFS= read -r -d '' entree
 json_extraire "$entree" hook_event_name; evenement="$JSON_VAL"
 json_extraire "$entree" cwd; depart="${JSON_VAL:-$PWD}"
 vault="$(trouver_vault "$depart")" || exit 0
+noter_vault_codex "$vault"
 [ -d "$vault/.git" ] || exit 0
 
 json_extraire "$entree" session_id

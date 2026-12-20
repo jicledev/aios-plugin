@@ -70,6 +70,21 @@ trouver_vault() {
   return 1
 }
 
+# noter_vault_codex <vault> : dans Codex seulement, note le vault dans ~/.aios/dernier-vault.
+# Codex lance le serveur MCP « aios » dans le dossier du plugin, sans dire quel vault est ouvert :
+# le serveur lit ce fichier (connecteurs/aios_connecteurs/noyau.py, vault_courant). Ne touche à
+# rien dans le vault. Chemin Windows (C:\...) quand cygpath existe, pour le Python de Windows.
+noter_vault_codex() {
+  [ -n "${CODEX_SHELL:-}" ] || [ "${AIOS_MOTEUR:-}" = "codex" ] || return 0
+  [ -n "${HOME:-}" ] || return 0
+  local chemin="$1" f="$HOME/.aios/dernier-vault" ancien=""
+  if command -v cygpath >/dev/null 2>&1; then chemin="$(cygpath -w "$1")"; fi
+  [ -f "$f" ] && ancien="$(cat "$f" 2>/dev/null)"
+  [ "$ancien" = "$chemin" ] && return 0
+  mkdir -p "$HOME/.aios" 2>/dev/null && printf '%s\n' "$chemin" >"$f" 2>/dev/null
+  return 0
+}
+
 # json_chaine <texte> : affiche <texte> en chaîne JSON, guillemets compris. Sans sous-processus.
 json_chaine() {
   local s="$1"

@@ -6,12 +6,13 @@ Lu par l'étape 1 bis de `demarrer` quand `uv --version` ne répond pas.
 
 1. **Annonce** : « J'installe un petit outil gratuit (uv), qui fait tourner les extensions de l'AIOS, comme la lecture de tes documents. Ton ordinateur va peut-être te demander de l'autoriser. »
 2. **Installe-le selon le système** :
-   - **Windows** (Codex, ou Claude Code sous Windows) : `winget install --id astral-sh.uv -e` ;
+   - **Windows** (Codex, ou Claude Code sous Windows) : `winget install --id astral-sh.uv -e --source winget --silent --accept-package-agreements --accept-source-agreements` ; si `winget` est introuvable, `powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"` ;
    - **macOS** : `brew install uv` si `brew --version` répond, sinon `curl -LsSf https://astral.sh/uv/install.sh | sh` ;
-   - **Linux** : `curl -LsSf https://astral.sh/uv/install.sh | sh`.
-3. **Vérifie** avec `uv --version`. Juste après l'installation, la commande reste souvent introuvable dans la session en cours : essaie alors le chemin complet, `"$env:LOCALAPPDATA\Microsoft\WinGet\Links\uv.exe" --version` dans Codex, `"$LOCALAPPDATA/Microsoft/WinGet/Links/uv.exe" --version` dans Claude Code sous Windows, `~/.local/bin/uv --version` ou `/opt/homebrew/bin/uv --version` sur macOS et Linux. Si l'un répond, l'installation a réussi.
-4. **Installé pendant cette session** : le serveur `aios` n'a pas pu démarrer avec elle. Retiens-le pour la conclusion de `demarrer` (étape 9) : il faudra fermer puis rouvrir l'app (Claude ou ChatGPT/Codex) sur ce dossier pour que les extensions soient là. Ne l'interromps pas maintenant.
-5. **Échec** : dis-le simplement, sans bloquer l'installation : « Je n'ai pas pu installer l'outil des extensions. Tout le reste de l'AIOS fonctionne ; je réessaierai la prochaine fois que tu relanceras `/aios:demarrer` (`$aios:demarrer` dans Codex). » Reviens à l'étape 2 de `demarrer`.
+   - **Linux** : `curl -LsSf https://astral.sh/uv/install.sh | sh` (ou `wget -qO- https://astral.sh/uv/install.sh | sh` si `curl` manque).
+3. **Vérifie** avec `uv --version`. Juste après l'installation, la commande reste souvent introuvable dans la session en cours : essaie alors le chemin complet, `"$env:LOCALAPPDATA\Microsoft\WinGet\Links\uv.exe" --version` dans Codex, `"$LOCALAPPDATA/Microsoft/WinGet/Links/uv.exe" --version` dans Claude Code sous Windows, `~/.local/bin/uv --version` ou `/opt/homebrew/bin/uv --version` sur macOS et Linux. Si l'un répond, l'installation a réussi. Garde ce chemin pour l'étape suivante.
+4. **Prépare Python et le serveur.** Lance une fois, avec le chemin de uv qui a répondu : `uv run --quiet --script "<dossier de cette skill>/../../connecteurs/serveur.py" capacites`. uv télécharge alors Python et ce dont le serveur `aios` a besoin (une minute au plus), sans toucher à un Python déjà présent : l'utilisateur n'installe pas Python lui-même, et le serveur démarrera vite à la prochaine ouverture. Ne montre pas sa réponse. S'il échoue, continue sans rien dire : le serveur le refera à son premier démarrage.
+5. **Installé pendant cette session** : le serveur `aios` n'a pas pu démarrer avec elle. Retiens-le pour la conclusion de `demarrer` (étape 9) : il faudra fermer puis rouvrir l'app (Claude ou ChatGPT/Codex) sur ce dossier pour que les extensions soient là. Ne l'interromps pas maintenant.
+6. **Échec** : dis-le simplement, sans bloquer l'installation : « Je n'ai pas pu installer l'outil des extensions. Tout le reste de l'AIOS fonctionne ; je réessaierai la prochaine fois que tu relanceras `/aios:demarrer` (`$aios:demarrer` dans Codex). » Reviens à l'étape 2 de `demarrer`.
 
 ## Le serveur ne démarre pas
 

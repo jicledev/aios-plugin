@@ -17,21 +17,26 @@ Le premier jour, l'AIOS installe l'essentiel. Le brief du matin, la sauvegarde e
 
 ## Ce qu'il te faut
 
-- Un ordinateur Windows.
-- Claude Code installé, et ton compte Claude connecté. L'app de bureau Claude suffit.
+- Un ordinateur Windows, Mac ou Linux.
+- L'app Claude, avec ton compte Claude connecté. Elle suffit : pas besoin de terminal. Sur Windows et Mac, elle se télécharge sur https://claude.com/download ; sur Linux, suis https://code.claude.com/docs/en/desktop-linux.
+
+C'est tout. Les petits outils dont l'AIOS a besoin (Git pour la sauvegarde, uv et Python pour les extensions) sont installés par Claude pendant l'installation, s'ils manquent.
 
 ## Installer l'AIOS
 
-1. **Crée un dossier vide** pour ton vault. Dans l'Explorateur Windows, va dans **Documents**, fais un clic droit, puis **Nouveau** et **Dossier**. Appelle-le `AIOS`.
+1. **Crée un dossier vide** pour ton vault, appelé `AIOS`, dans tes **Documents** :
+   - **Windows** : dans l'Explorateur, va dans **Documents**, fais un clic droit, puis **Nouveau** et **Dossier** ;
+   - **Mac** : dans le Finder, va dans **Documents**, puis menu **Fichier**, **Nouveau dossier** ;
+   - **Linux** : avec ton gestionnaire de fichiers, dans **Documents**, clic droit puis **Nouveau dossier**.
 2. **Ouvre l'app Claude** et va dans l'onglet **Code**.
-3. **Ouvre une nouvelle session sur ce dossier** : au moment de choisir le dossier de travail, sélectionne `Documents\AIOS`.
+3. **Ouvre une nouvelle session sur ce dossier** : au moment de choisir le dossier de travail, sélectionne le dossier `AIOS` de tes Documents.
 4. **Copie cette phrase et colle-la** dans la zone de message, puis envoie-la :
 
    ```
    Installe l'AIOS en suivant https://github.com/jicledev/aios-plugin/blob/main/INSTALLER.md
    ```
 
-5. **Laisse-toi guider.** Claude va te demander deux ou trois autorisations. Il te dit avant chacune à quoi elle sert : tu peux accepter.
+5. **Laisse-toi guider.** Claude va te demander quelques autorisations. Il te dit avant chacune à quoi elle sert : tu peux accepter. S'il manque un outil sur ton ordinateur, Claude l'installe, puis te demande de fermer et rouvrir l'app et de recoller la même phrase : il reprend là où il en était.
 6. **Si Claude te demande de taper quelque chose**, par exemple `/reload-plugins`, tape-le exactement comme indiqué.
 7. **Réponds aux questions** de Claude sur toi, tes activités et tes projets. Compte une dizaine de minutes. À la fin, ton vault est prêt.
 
@@ -46,7 +51,7 @@ Le premier jour, l'AIOS installe l'essentiel. Le brief du matin, la sauvegarde e
 
 ## Ce qui se passe pendant l'installation
 
-Claude vérifie que le dossier est vide et que l'outil de sauvegarde (Git) est présent. Il installe ensuite le moteur de l'AIOS, te fait recharger la session, puis te pose ses questions. Il ne touche à rien en dehors de ce dossier.
+Claude vérifie que le dossier est vide, puis que les petits outils de l'AIOS sont là : Git (la sauvegarde) et uv, qui apporte Python (les extensions). Il installe ceux qui manquent, sans toucher à ce qui est déjà sur ton ordinateur. Il installe ensuite le moteur de l'AIOS, te fait recharger la session, puis te pose ses questions. En dehors de ces outils, il ne touche à rien hors de ce dossier.
 
 ## Mettre à jour l'AIOS
 
@@ -55,7 +60,12 @@ Ouvre une session sur ton vault et dis simplement à Claude : **« mets à jour 
 ## Si ça bloque
 
 - Décris le problème à Claude avec tes mots : il est là pour t'aider.
-- Si Claude te dit qu'il manque **Git for Windows**, installe-le depuis https://git-scm.com/download/win en gardant les options par défaut. Ferme ensuite l'app Claude, rouvre-la sur ton dossier et recolle la phrase.
+- Si Claude n'arrive pas à installer **Git** tout seul :
+  - **Windows** : installe-le depuis https://git-scm.com/download/win en gardant les options par défaut ;
+  - **Mac** : accepte la fenêtre qui propose d'installer les « outils de ligne de commande » ;
+  - **Linux** : tape dans un terminal `sudo apt install git` (Ubuntu, Debian) ou `sudo dnf install git` (Fedora).
+
+  Ferme ensuite l'app Claude, rouvre-la sur ton dossier et recolle la phrase.
 - Si ça ne va toujours pas, contacte la personne qui t'a envoyé ce lien.
 
 ## Obsidian (facultatif)

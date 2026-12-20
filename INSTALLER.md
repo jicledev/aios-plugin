@@ -15,13 +15,34 @@ Tu installes l'AIOS pour une personne qui n'est peut-être pas technique. Règle
 1. **Présente l'AIOS** en deux phrases : « L'AIOS transforme ce dossier en mémoire pour ton assistant (Claude ou Codex) : qui tu es, tes projets, tes règles. Rien n'est envoyé, publié, supprimé ou modifié sans ton accord, et tout est sauvegardé automatiquement. »
 
 2. **Examine le dossier de la session** (le dossier courant).
-   - **Il contient un fichier `.aios-vault`** : l'AIOS est déjà installé ici. Dis-le. Si tu es Codex, va directement à la section « Codex » (elle traite ce cas) ; sinon, passe à la section « Mettre à jour l'AIOS ».
+   - **Il contient un fichier `.aios-vault`** : l'AIOS est déjà installé ici, peut-être avec une ancienne version. Dis-le, et rassure l'utilisateur : son vault est gardé tel quel, rien de son contenu ne sera effacé ni réécrit. Fais quand même l'étape 3 (une ancienne version n'avait peut-être pas besoin de uv), puis : Si tu es Codex, va à la section « Codex » (elle traite ce cas) ; sinon, passe à la section « Mettre à jour l'AIOS ».
    - **Il est vide** (ou ne contient que des fichiers cachés de configuration) : continue.
    - **Il contient d'autres fichiers** : dis ce que tu vois en une phrase, puis explique que l'AIOS a besoin d'un dossier dédié et ne transforme pas un dossier déjà utilisé. Propose à l'utilisateur de créer un dossier vide, par exemple `AIOS` dans ses Documents, d'ouvrir une nouvelle session (Claude Code) ou conversation (Codex) sur ce dossier, puis de recoller la même phrase. Arrête-toi là.
 
-3. **Vérifie Git** (aussi dans Codex, avant sa section), l'outil qui sert à la sauvegarde et au garde-fou. Lance `git --version`.
-   - **La commande répond** : continue.
-   - **Elle échoue** : explique que l'AIOS a besoin d'un petit outil gratuit, Git for Windows. L'utilisateur l'installe depuis https://git-scm.com/download/win en gardant les options par défaut, ferme complètement son app (Claude ou ChatGPT/Codex), la rouvre sur ce dossier et recolle la même phrase. Arrête-toi là.
+3. **Prépare l'ordinateur** (aussi dans Codex, avant sa section). L'AIOS a besoin de deux petits outils gratuits : **Git**, qui sert à la sauvegarde et au garde-fou, et **uv**, qui fait tourner les extensions de l'AIOS (la lecture des documents…) et apporte lui-même Python. L'utilisateur n'a rien à installer à la main : c'est toi qui le fais. Repère d'abord le système (Windows, macOS ou Linux), puis :
+
+   **a. Git.** Lance `git --version`.
+   - **La commande répond** : rien à faire.
+   - **Windows** : annonce « J'installe Git, l'outil qui sauvegarde ton vault. Windows va peut-être te demander de l'autoriser : accepte. », puis lance :
+     ```
+     winget install --id Git.Git -e --source winget --scope user --silent --accept-package-agreements --accept-source-agreements
+     ```
+     Si la commande échoue à cause de `--scope user`, relance-la sans cette option. Si `winget` est introuvable, l'utilisateur l'installe lui-même depuis https://git-scm.com/download/win en gardant les options par défaut. Retiens que Git vient d'être installé.
+   - **macOS** : `git --version` ouvre souvent une fenêtre du Mac qui propose d'installer les « outils de ligne de commande ». Dis à l'utilisateur de cliquer sur **Installer**, d'accepter, et de te prévenir quand c'est fini (quelques minutes). Relance ensuite `git --version`. Si aucune fenêtre ne s'est ouverte, lance `xcode-select --install` pour la faire apparaître.
+   - **Linux** : tu ne peux pas taper le mot de passe de l'ordinateur à sa place. Donne-lui la commande à coller dans un terminal (`sudo apt install git` sur Ubuntu ou Debian, `sudo dnf install git` sur Fedora), puis attends qu'il te dise que c'est fait.
+
+   **b. uv.** Lance `uv --version`. S'il répond, passe à **c**. Sinon, annonce « J'installe uv, le petit outil qui fait tourner les extensions de l'AIOS. », puis :
+   - **Windows** : `winget install --id astral-sh.uv -e --source winget --silent --accept-package-agreements --accept-source-agreements`. Si `winget` est introuvable : `powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"`.
+   - **macOS** : `brew install uv` si `brew --version` répond, sinon `curl -LsSf https://astral.sh/uv/install.sh | sh`.
+   - **Linux** : `curl -LsSf https://astral.sh/uv/install.sh | sh` (ou `wget -qO- https://astral.sh/uv/install.sh | sh` si `curl` manque).
+
+   Juste après l'installation, `uv` reste souvent introuvable dans cette session : utilise alors son chemin complet pour l'étape **c**, `"$env:LOCALAPPDATA\Microsoft\WinGet\Links\uv.exe"` (PowerShell) ou `"$LOCALAPPDATA/Microsoft/WinGet/Links/uv.exe"` (Bash) sous Windows, `~/.local/bin/uv` sur Linux et sur macOS sans Homebrew, `/opt/homebrew/bin/uv` sur macOS avec Homebrew (ou `~/.cargo/bin/uv`, `%USERPROFILE%\.local\bin\uv.exe` après le script). Retiens que uv vient d'être installé.
+
+   **c. Python.** Lance `uv python install 3.12` (avec le chemin complet de uv si besoin). uv télécharge Python pour l'AIOS, sans toucher à un Python déjà présent sur l'ordinateur : l'utilisateur n'a pas à l'installer.
+
+   **d. Un échec** à l'une de ces étapes : explique-le en une phrase. Pour Git, arrête-toi là (l'AIOS ne peut pas protéger le vault sans lui). Pour uv ou Python, continue : tout le reste de l'AIOS marche, et `/aios:demarrer` réessaiera.
+
+   **e. Git ou uv vient d'être installé** : l'app ne les voit qu'après un redémarrage. Dis à l'utilisateur : « Ferme complètement l'app (Claude ou ChatGPT/Codex), rouvre-la, ouvre une session sur ce même dossier et recolle la même phrase. Je reprendrai là où on en est. » Arrête-toi là. C'est le seul redémarrage de l'installation : à la relance, ces vérifications passent sans rien dire.
 
 
 ## Claude Code
@@ -63,7 +84,7 @@ Tu installes l'AIOS pour une personne qui n'est peut-être pas technique. Règle
 
 ## Mettre à jour l'AIOS
 
-- **Le moteur est installé**, c'est-à-dire que la commande `/aios:mettre-a-jour` existe dans cette session : demande à l'utilisateur de taper `/aios:mettre-a-jour`, ou de dire « mets à jour l'AIOS ».
+- **Le moteur est installé**, c'est-à-dire que la commande `/aios:mettre-a-jour` existe dans cette session : demande à l'utilisateur de taper `/aios:mettre-a-jour`, ou de dire « mets à jour l'AIOS ». Une fois la nouvelle version activée, fais-lui taper `/aios:demarrer` : il reconnaîtra le vault et n'ajoutera que ce que la nouvelle version demande, avec son accord.
 - **Le dossier est un vault mais le moteur n'est pas installé** sur cet ordinateur (nouvel ordinateur, réinstallation) : suis la section « Claude Code » ci-dessus. À l'étape 5, `/aios:demarrer` reconnaîtra le vault existant et n'ajoutera que ce qui manque.
 
 ## Codex

@@ -158,6 +158,31 @@ def trouver_vault(depart: Path) -> Path | None:
     return None
 
 
+def repere_vault(env: Mapping[str, str]) -> Path | None:
+    """Fichier où les hooks notent le dernier vault ouvert dans un moteur qui ne lance pas le
+    serveur dans le vault (Codex : le serveur tourne dans le dossier du plugin). Les hooks
+    l'écrivent avec $HOME du Bash de Git, qui vaut USERPROFILE sous Windows."""
+    racine = env.get("USERPROFILE") or env.get("HOME")
+    return Path(racine) / ".aios" / "dernier-vault" if racine else None
+
+
+def vault_courant(env: Mapping[str, str], cwd: Path | None = None) -> Path | None:
+    """Le vault de la session : AIOS_VAULT, sinon celui qui contient le dossier courant, sinon,
+    hors de Claude, le dernier vault noté par les hooks (repere_vault)."""
+    if env.get("AIOS_VAULT"):
+        return Path(env["AIOS_VAULT"])
+    vault = trouver_vault(cwd or Path.cwd())
+    repere = repere_vault(env)
+    if vault is None and repere is not None and moteur_courant(env).nom != "claude":
+        try:
+            note = repere.read_text(encoding="utf-8").strip()
+        except OSError:
+            note = ""
+        if note:
+            vault = trouver_vault(Path(note)) if Path(note).is_dir() else None
+    return vault
+
+
 def dossiers_extensions(vault: Path | None, plugin: Path = PLUGIN) -> list[Path]:
     """Où chercher les extensions, dans l'ordre : celles du moteur, puis celles du vault."""
     dossiers = [plugin / "extensions"]
@@ -270,7 +295,7 @@ def charger_registre(
     plugin: Path = PLUGIN,
 ) -> Registre:
     env = os.environ if env is None else env
-    vault = Path(env["AIOS_VAULT"]) if env.get("AIOS_VAULT") else trouver_vault(cwd or Path.cwd())
+    vault = vault_courant(env, cwd)
     avertissements: list[str] = []
     catalogue = charger_catalogue(plugin / "connecteurs" / "capacites.toml", catalogue_vault(vault), avertissements)
     registre = Registre(catalogue, Contexte(moteur_courant(env), vault, frozenset(), env))

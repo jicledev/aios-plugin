@@ -7,6 +7,14 @@ Ce fichier est lu par la commande `demarrer` quand elle est relancée sur un vau
 
 Les versions sont listées de la plus récente à la plus ancienne.
 
+## 0.11.1
+
+**Règles ajoutées**
+- Aucune (correctifs du branchement dans Codex).
+
+**Phrases remplacées**
+- Aucune.
+
 ## 0.11.0
 
 **Règles ajoutées**

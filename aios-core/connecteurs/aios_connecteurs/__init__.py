@@ -25,13 +25,15 @@ from .noyau import (
     dependances,
     lire_manifeste,
     trouver_vault,
+    vault_courant,
+    repere_vault,
     charger_registre,
     dossiers_extensions,
 )
 from .moteurs import MOTEURS, Moteur, moteur_courant
 
 __all__ = [
-    "Appel", "Capacite", "Contexte", "Extension", "Refus", "Registre", "catalogue_vault", "dependances", "lire_manifeste", "trouver_vault",
+    "Appel", "Capacite", "Contexte", "Extension", "Refus", "Registre", "catalogue_vault", "dependances", "lire_manifeste", "trouver_vault", "vault_courant", "repere_vault",
     "charger_catalogue", "charger_registre", "dossiers_extensions",
     "MOTEURS", "Moteur", "moteur_courant",
 ]

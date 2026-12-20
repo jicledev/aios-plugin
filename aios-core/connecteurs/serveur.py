@@ -25,7 +25,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
-from aios_connecteurs import Refus, charger_registre, dependances, trouver_vault  # noqa: E402
+from aios_connecteurs import Refus, charger_registre, dependances, vault_courant  # noqa: E402
 
 DEJA_LA = {"mcp", "pypdf", "python-docx", "keyring"}   # dépendances de l'en-tête ci-dessus
 RELANCE = "AIOS_DEPENDANCES_CHARGEES"
@@ -43,7 +43,7 @@ def relancer_avec_dependances(argv: list[str], env=os.environ) -> int | None:
     """
     if env.get(RELANCE) == "1":
         return None
-    vault = Path(env["AIOS_VAULT"]) if env.get("AIOS_VAULT") else trouver_vault(Path.cwd())
+    vault = vault_courant(env)
     manquantes = [d for d in dependances(vault) if nom_paquet(d) not in DEJA_LA]
     if not manquantes:
         return None

@@ -53,6 +53,8 @@ $b = $c | Where-Object { $_ } | ForEach-Object { Join-Path $_ 'bin\bash.exe' } |
    5. S'il n'y a rien à proposer, dis-le en une ligne. Sinon, montre les changements groupés par section, texte avant et après, avec une phrase sur ce que chacun apporte. L'utilisateur accepte tout, une partie, ou rien. Applique seulement ce qui est accepté.
    6. Écris ou remplace la ligne `regles: <version du moteur>` dans `.aios-vault`, sans toucher aux autres lignes, que les changements aient été acceptés ou non. Dis que les règles refusées ne seront pas reproposées avant une prochaine version, et qu'il suffit de dire « mets à jour mon AGENTS.md » pour les revoir.
 
+2 ter. **Compléter les réglages**, seulement pour un vault déjà installé, dans Claude Code. Un vault posé par une ancienne version a gardé son `.claude/settings.json`, que l'étape 2 ne remplace jamais. Compare-le au modèle du moteur (`../../template/.claude/settings.json`, par rapport au dossier de cette skill) : relève les entrées de `permissions.allow` et `permissions.deny` absentes du vault, et les clés de premier niveau absentes (par exemple `worktree`). S'il n'en manque aucune, passe sans rien dire. Sinon, dis en une phrase ce que chacune apporte (une autorisation pour un outil de l'AIOS, une protection de plus) et, après accord, ajoute-les sans retirer ni modifier ce qui y est déjà : `permissions.ask` et les réglages de l'utilisateur restent tels quels. Si le fichier n'est pas un JSON lisible, n'y touche pas et dis-le.
+
 3. **Interview.** Une question à la fois, en reformulant brièvement chaque réponse :
    1. Qui es-tu et quelle est ton activité ?
    2. Tes 1 à 3 objectifs pour ce trimestre ?

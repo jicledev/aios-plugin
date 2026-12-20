@@ -2,7 +2,15 @@
   "mcpServers": {
     "aios": {
       "command": "uv",
-      "args": ["run", "--quiet", "--script", "${CLAUDE_PLUGIN_ROOT}/connecteurs/serveur.py"]
+      "args": [
+        "run",
+        "--quiet",
+        "--script",
+        "${CLAUDE_PLUGIN_ROOT}/connecteurs/serveur.py"
+      ],
+      "env": {
+        "AIOS_MOTEUR": "claude"
+      }
     }
   }
 }
