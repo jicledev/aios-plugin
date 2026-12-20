@@ -5,11 +5,13 @@ L'AIOS transforme un simple dossier de ton ordinateur (ton **vault**) en mémoir
 Ce que tu obtiens :
 - un dossier bien rangé : inbox, projets, domaines, ressources, archives, journal ;
 - des commandes en français : `/aios:capture` pour ranger une info, `/aios:bilan` pour faire le point de la semaine, `/aios:etat-projet` pour savoir où en est un projet, `/aios:importer` pour récupérer tes notes existantes ;
+- tes **projets de code** pilotés depuis le vault : `/aios:lier-depot` relie un dépôt GitHub à un projet, `/aios:coder` lance une tâche de code dessus sans changer de dossier, et les décisions produit reviennent dans la fiche du projet ; `/aios:concevoir` pose les features, l'architecture et le design d'un projet neuf, `/aios:feature` cadre et planifie une feature dans le dépôt (un seul fichier par feature), « lance la feature <X> sur <projet> » la code en arrière-plan jusqu'à la PR, et `/aios:suivi-code` dit ce qui attend ta revue ;
+- des **tâches en arrière-plan** : `/aios:taches` lance une demande longue (une recherche, une note, une feature de code) en tâche de fond, te dit quand elle a fini ou si elle a besoin de toi, et lui transmet tes messages, sans quitter ta conversation ;
 - un **brief du matin**, chaque jour de semaine à 8 h, avec tes priorités, tes rendez-vous et tes projets en retard (`/aios:brief` pour l'avoir à tout moment), et un rappel du bilan le dimanche ;
 - la **lecture de tes documents** (PDF, Word, images) : dépose-les dans le dossier `AIOS/a-lire` de ton Google Drive, même depuis ton téléphone, puis `/aios:lire` en fait des fiches de lecture rangées dans ton vault, en gardant les originaux dans Drive ;
 - tes **recettes** : explique une fois une tâche qui revient, `/aios:creer-recette` en garde la marche à suivre dans ton vault ; et tes **réglages** : quand tu corriges plusieurs fois la même chose, le bilan propose de le retenir, et ça survit aux mises à jour ;
 - un **garde-fou** : rien n'est envoyé, publié, supprimé ou modifié sans ton accord, et aucun événement n'est créé dans ton agenda sans ton accord ;
-- une **sauvegarde automatique** de ton vault.
+- une **sauvegarde automatique** de ton vault, et une **vérification de fin de session** : ce qui a été décidé est proposé au rangement, même si tu oublies de le demander.
 
 Le premier jour, l'AIOS installe l'essentiel. Le brief du matin, la sauvegarde en ligne et la lecture des documents te sont proposés ensuite, un par semaine, au moment de ton bilan. Tu peux aussi en demander un quand tu veux.
 

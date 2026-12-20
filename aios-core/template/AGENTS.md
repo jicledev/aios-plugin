@@ -37,6 +37,9 @@ La liste ci-dessous est un raccourci : en cas de doute, les en-têtes des `10-pr
 - **Documents** (PDF, Word, images) : les originaux vivent dans Google Drive (`AIOS/documents/`), leurs fiches de lecture dans le vault. Format des fiches : `schemas/document.md` du plugin AIOS.
 - Un projet peut déclarer un lien Notion dans son en-tête (`notion:`) ; Notion n'est alors qu'un connecteur pour ce projet.
 - **Projets avec du code** : le code vit hors du vault, dans son propre dépôt (champs `code_repo`, `code_local`, `code_stack` de la fiche). Décisions **produit** (quoi, pour qui, priorités) → fiche projet du vault. Décisions **techniques** (architecture, librairies) → dans le dépôt de code. Ne jamais recopier de code dans le vault.
+- **Coder depuis le vault** : un dépôt se relie à son projet avec la commande `lier-depot`, et on code dessus avec `coder`, sans quitter le vault. La session reste dans le vault ; le travail se fait dans le dossier `code_local` de la fiche.
+- **Suivi des features de code** : chaque dépôt relié garde ses features dans `.aios/features/` (un fichier par feature : spec, plan et journal). On conçoit un projet neuf avec `concevoir`, on cadre et planifie une feature avec `feature`, on la lance avec « lance la feature <X> sur <projet> », et `suivi-code` fait le point. La section `## Features` des fiches projet n'est qu'un miroir tenu par l'AIOS.
+- **Tâches en arrière-plan** : une demande longue (recherche, note, feature de code) peut partir en tâche de fond avec la commande `taches`, pendant que la conversation continue. La liste des tâches est propre à cet ordinateur ; leurs résultats se rangent dans le vault comme le reste.
 
 <!-- à compléter par /aios:demarrer : où vivent mes autres données (ventes, contacts, agenda…) -->
 

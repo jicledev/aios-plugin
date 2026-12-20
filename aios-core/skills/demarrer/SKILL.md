@@ -17,7 +17,7 @@ $b = $c | Where-Object { $_ } | ForEach-Object { Join-Path $_ 'bin\bash.exe' } |
 & $b "<chemin du script>" "<arguments>"
 ```
 
-**Le premier jour, tu poses le socle, rien de plus.** Les options (importer du contenu existant, brief du matin, sauvegarde en ligne, documents) viennent ensuite : le bilan de la semaine en propose une à la fois, et l'utilisateur peut en demander une quand il veut. Si cette skill a été lancée pour activer une option dans un vault déjà installé, va directement à « À la demande ».
+**Le premier jour, tu poses le socle, rien de plus** (dont l'outil uv, qui fait partie du socle). Les options (importer du contenu existant, brief du matin, sauvegarde en ligne, documents) viennent ensuite : le bilan de la semaine en propose une à la fois, et l'utilisateur peut en demander une quand il veut. Si cette skill a été lancée pour activer une option dans un vault déjà installé, va directement à « À la demande ».
 
 ## Étapes
 
@@ -28,6 +28,8 @@ $b = $c | Where-Object { $_ } | ForEach-Object { Join-Path $_ 'bin\bash.exe' } |
    - Si le dossier courant contient déjà `.aios-vault`, c'est une mise à jour : l'étape 2 ajoutera seulement ce qui manque, l'étape 2 bis proposera les règles nouvelles d'`AGENTS.md`, puis à l'étape 3 ne demande que ce qui a changé. Un vault installé avec Claude et ouvert pour la première fois dans Codex (ou l'inverse) est aussi une mise à jour : seules les étapes 5, 7 et 8 ont du nouveau à proposer.
    - S'il est vide, continue.
    - S'il contient d'autres fichiers sans `.aios-vault`, dis ce que tu vois et demande confirmation avant de continuer (rien ne sera écrasé, mais le dossier deviendra un vault).
+
+1 bis. **L'outil uv**, à chaque lancement, vault neuf ou relance. uv fait tourner les extensions de l'AIOS (le serveur `aios` : lecture des documents, et les extensions à venir). Lance `uv --version` : s'il répond, passe à l'étape 2 sans rien dire. Sinon, lis `options/uv.md` (dans le dossier de cette skill) et suis-le : il installe uv selon le système, et un échec ne bloque jamais l'installation.
 
 2. **Poser la structure.** Lance le script fourni par le plugin, situé à `../../scripts/poser-structure.sh` par rapport au dossier de cette skill :
    - **Dans Claude Code :**
@@ -67,7 +69,7 @@ $b = $c | Where-Object { $_ } | ForEach-Object { Join-Path $_ 'bin\bash.exe' } |
    - Pour un vault neuf, ajoute à `.aios-vault` la ligne `regles: <version du moteur>` (version lue dans `../../.claude-plugin/plugin.json`), sans toucher aux autres lignes : ses règles sont celles de cette version.
 
 5. **Verrouiller les connecteurs.**
-   - Parcours la liste des outils MCP (`mcp__…`) disponibles dans cette session. Retiens ceux que le garde-fou du plugin juge sensibles, avec la même règle que `../../scripts/garde.sh` (lis-le) : dans la partie du nom après le dernier `__`, découpée en mots (camelCase, `_`, `-`, `.`), un mot de `VERBES_SENSIBLES`, ou, à défaut, l'un des mots de `SOUS_CHAINES` collé à d'autres (ex. `sendemail`). S'y ajoutent les modifications : un mot de `VERBES_MODIFICATION`, sauf si le nom contient le mot `draft` ou `drafts` (un brouillon reste libre), si un mot de `VERBES_LECTURE` vient avant (c'est une lecture), ou si c'est un outil de l'app Claude elle-même (serveur `ccd_…`, par exemple `mcp__ccd_turn__update_plan`) : ceux-là n'entrent dans la liste que pour leurs verbes sensibles. S'y ajoute enfin la création d'un événement d'agenda : un mot de `VERBES_CREATION` dans un nom qui contient aussi un mot de `NOMS_AGENDA` (par exemple `create_event`), avec les mêmes exemptions de brouillon et de lecture.
+   - Parcours la liste des outils MCP (`mcp__…`) disponibles dans cette session. Retiens ceux que le garde-fou du plugin juge sensibles, avec la même règle que `../../scripts/garde.sh` (lis-le) : dans la partie du nom après le dernier `__`, découpée en mots (camelCase, `_`, `-`, `.`), un mot de `VERBES_SENSIBLES`, ou, à défaut, l'un des mots de `SOUS_CHAINES` collé à d'autres (ex. `sendemail`). S'y ajoutent les modifications : un mot de `VERBES_MODIFICATION`, sauf si le nom contient le mot `draft` ou `drafts` (un brouillon reste libre), si un mot de `VERBES_LECTURE` vient avant (c'est une lecture), ou si c'est un outil de l'app Claude elle-même (serveur `ccd_…`, par exemple `mcp__ccd_turn__update_plan`) : ceux-là n'entrent dans la liste que pour leurs verbes sensibles. S'y ajoute enfin la création d'un événement d'agenda : un mot de `VERBES_CREATION` dans un nom qui contient aussi un mot de `NOMS_AGENDA` (par exemple `create_event`), avec les mêmes exemptions de brouillon et de lecture. S'y ajoutent enfin les outils que `../../scripts/garde-table.txt` (une ligne `outil<TAB>sensibilité<TAB>capacité`) déclare `modification` ou `sensible` : le garde-fou les garde aussi, même si leur nom ne le trahit pas.
    - **Dans Claude Code :**
      - Montre la liste à l'utilisateur, groupée par connecteur, et explique : « Pour ces actions — envoyer, publier, supprimer, modifier ce qui existe, créer un événement d'agenda — je te demanderai toujours ton accord, même en mode automatique. Le reste des créations (une page, un brouillon) est libre. »
      - Après accord, ajoute leurs noms exacts (`mcp__<serveur>__<outil>`) au tableau `permissions.ask` de `.claude/settings.json` du vault, sans retirer ce qui y est déjà.
@@ -76,6 +78,10 @@ $b = $c | Where-Object { $_ } | ForEach-Object { Join-Path $_ 'bin\bash.exe' } |
    - **Dans Codex :**
      - **Vérifie d'abord que les protections tournent.** Lis `.git/aios-sauvegarde.log` : la sauvegarde y écrit une ligne datée à la fin de chacune de tes réponses, et le garde-fou est approuvé en même temps qu'elle. S'il n'existe pas ou n'a aucune ligne d'aujourd'hui, n'annonce aucune protection : demande à l'utilisateur de cliquer sur l'icône d'**ancre** avec un point jaune (en bas de la zone de message) et d'approuver les deux hooks de l'AIOS, puis d'ouvrir une nouvelle conversation et de relancer `$aios:demarrer`. Arrête-toi là.
      - N'écris aucun réglage. Codex ne sait pas demander ton accord pour ces actions : le garde-fou les bloque toutes, même si l'utilisateur confirme. Montre la liste groupée par connecteur et explique : « Dans Codex, ces actions sont bloquées par sécurité : je ne peux ni envoyer, ni publier, ni supprimer, ni modifier ce qui existe déjà, ni créer un événement d'agenda à ta place. Je peux en revanche créer une page, et préparer un brouillon ; tu l'envoies toi-même depuis l'app concernée (Gmail…), ou tu me le demandes depuis Claude. » Les connecteurs branchés plus tard sont bloqués de la même façon, sans rien à refaire.
+
+5 bis. **Faire le point des connecteurs.** Lis `../../connecteurs/resolution.md` (par rapport au dossier de cette skill). Relève les capacités dont l'utilisateur a besoin : celles de la ligne `capacites:` de chaque recette de `30-ressources/recettes/`, et celles que citent les commandes de l'AIOS (section « Capacités citées par les commandes de l'AIOS »). Pour chacune, regarde si un de ses outils est dans ta liste d'outils.
+   - Montre en trois lignes au plus ce qui est branché et ce qui manque, en langage simple (« ton agenda est connecté ; ton Gmail ne l'est pas, ta recette « compte rendu » en aura besoin »). Pour ce qui manque, dis où le brancher : dans Claude, les connecteurs de l'app (Réglages, Connecteurs) ; dans Codex, l'onglet Plugins.
+   - Si rien ne manque, dis-le en une ligne. Ne branche rien toi-même et n'insiste pas : c'est une information.
 
 6. **Sauvegarde.**
    - Si `git config user.name` ou `user.email` est vide dans le vault, demande un nom et un email (ou l'adresse « noreply » GitHub) et configure-les **localement** (`git config user.name …` sans `--global`).
@@ -104,6 +110,7 @@ $b = $c | Where-Object { $_ } | ForEach-Object { Join-Path $_ 'bin\bash.exe' } |
    - les commandes utiles (`/aios:brief`, `/aios:capture`, `/aios:bilan`, `/aios:etat-projet`, `/aios:importer`, `/aios:lire`, `/aios:creer-recette` dans Claude Code ; `$aios:brief`, `$aios:capture`, `$aios:bilan`, `$aios:etat-projet`, `$aios:importer`, `$aios:lire`, `$aios:creer-recette` dans Codex) ;
    - pour un vault neuf, le premier rendez-vous : « Fais ton premier bilan dans une semaine : dis simplement « bilan ». » ;
    - pour un vault neuf, les options, en une ligne : « Plus tard, je te proposerai une à une : importer tes notes, un brief du matin, une sauvegarde en ligne, la lecture de tes documents. Tu peux en demander une quand tu veux. »
+   Si uv vient d'être installé (étape 1 bis) ou si le serveur `aios` n'a pas démarré, ajoute une ligne : « Ferme puis rouvre l'app sur ce dossier : les extensions de l'AIOS (lecture de tes documents…) seront alors prêtes. »
    Ajoute en une phrase que le dossier peut s'ouvrir dans Obsidian (« Ouvrir un dossier comme coffre ») pour lire et naviguer.
 
 ## À la demande

@@ -7,6 +7,8 @@
 # les outils de l'app Claude sur elle-même (serveur ccd_…) ne sont pas des modifications.
 # Ne s'applique que dans un vault AIOS. En mode automatique, et toujours dans Codex, l'action est refusée.
 # Rapide : la vérification du verbe se fait en bash pur avant toute autre chose.
+# Puis la table garde-table.txt (générée depuis aios-core/connecteurs/) renforce : un outil
+# déclaré sensible ou modifiant y est gardé même si son nom ne le trahit pas. Elle n'assouplit jamais.
 ICI="${BASH_SOURCE[0]%/*}"
 . "$ICI/lib.sh"
 
@@ -66,6 +68,38 @@ verbe_sensible() {
   done
 }
 
+# table_sensibilite <nom-outil> : cherche l'outil dans la table générée depuis les cartes
+# (outils/construire.py). Met sa sensibilité dans SENS et sa capacité dans CAPACITE, ou "".
+# La table ne sert qu'à renforcer : elle n'est consultée que si l'heuristique laisse passer.
+table_sensibilite() {
+  local table="${AIOS_GARDE_TABLE:-$ICI/garde-table.txt}" nom sens cap
+  SENS=""; CAPACITE=""
+  [ -f "$table" ] || return 0
+  while IFS=$'\t' read -r nom sens cap; do
+    if [ "$nom" = "$1" ]; then SENS="$sens"; CAPACITE="${cap%$'\r'}"; return 0; fi
+  done < "$table"
+}
+
+# sens_vault <vault> <capacité> : sensibilité déclarée dans 30-ressources/extensions/capacites.toml
+# du vault (capacités ajoutées par l'utilisateur), dans SENS, ou "". Lecture ligne à ligne, bash pur.
+sens_vault() {
+  local f="$1/30-ressources/extensions/capacites.toml" ligne dans=0 v
+  SENS=""
+  [ -f "$f" ] || return 0
+  while IFS= read -r ligne || [ -n "$ligne" ]; do
+    ligne="${ligne%$'\r'}"
+    case "$ligne" in
+      "[$2]"*) dans=1 ;;
+      "["*) dans=0 ;;
+      *sensibilite*=*)
+        if [ "$dans" -eq 1 ]; then
+          v="${ligne#*=}"; v="${v//[\" ]/}"
+          SENS="$v"; return 0
+        fi ;;
+    esac
+  done < "$f"
+}
+
 IFS= read -r -d '' entree
 json_extraire "$entree" tool_name
 outil="$JSON_VAL"
@@ -77,7 +111,25 @@ case "$outil" in
   mcp__scheduled-tasks__create_scheduled_task|mcp__scheduled-tasks__list_*) exit 0 ;;
 esac
 verbe_sensible "$outil"
-[ -n "$VERBE" ] || exit 0
+if [ -z "$VERBE" ]; then
+  # Filet inverse : un outil connu, déclaré sensible ou modifiant, que son nom ne trahit pas.
+  table_sensibilite "$outil"
+  case "$SENS" in
+    sensible) VERBE="$CAPACITE"; GENRE="action sensible" ;;
+    modification) VERBE="$CAPACITE"; GENRE="modification" ;;
+  esac
+fi
+# Outil du serveur aios absent de la table : une capacité ajoutée dans le vault. Sa sensibilité
+# se lit dans le vault (plus bas) ; inconnue, elle est gardée comme une action sensible.
+CAP_VAULT=""
+if [ -z "$VERBE" ] && [ -z "$SENS" ]; then
+  case "$outil" in
+    mcp__plugin_aios_aios__capacites|mcp__aios__capacites) ;;
+    mcp__plugin_aios_aios__*_*|mcp__aios__*_*)
+      CAP_VAULT="${outil##*__}"; CAP_VAULT="${CAP_VAULT/_/.}" ;;
+  esac
+fi
+[ -n "$VERBE" ] || [ -n "$CAP_VAULT" ] || exit 0
 # L'app Claude qui agit sur elle-même (sa liste de tâches, sa barre latérale, ses sessions)
 # ne modifie pas une donnée de l'utilisateur. Ses actions sensibles (envoi, suppression) restent gardées.
 if [ "$GENRE" = "modification" ]; then
@@ -86,7 +138,16 @@ fi
 
 json_extraire "$entree" cwd
 cwd="$JSON_VAL"
-trouver_vault "${cwd:-.}" >/dev/null || trouver_vault "$PWD" >/dev/null || exit 0
+VAULT="$(trouver_vault "${cwd:-.}")" || VAULT="$(trouver_vault "$PWD")" || exit 0
+
+if [ -n "$CAP_VAULT" ]; then
+  sens_vault "$VAULT" "$CAP_VAULT"
+  case "$SENS" in
+    lecture|creation) exit 0 ;;
+    modification) VERBE="$CAP_VAULT"; GENRE="modification" ;;
+    *) VERBE="$CAP_VAULT"; GENRE="action sensible" ;;
+  esac
+fi
 
 json_extraire "$entree" permission_mode
 # Codex ne sait pas « demander » depuis un hook (un ask est ignoré et l'action part) :

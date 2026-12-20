@@ -25,12 +25,12 @@ Tu peux tourner dans **Claude Code** (`/aios:creer-recette`) ou dans **Codex** (
    2. Comment fais-tu aujourd'hui, étape par étape ?
    3. Qu'est-ce qui fait un bon résultat à tes yeux (longueur, ton, format) ?
    4. Qu'est-ce qu'il ne faut jamais faire ?
-   5. Où sont les informations nécessaires : fiches du vault, connecteurs (email, agenda…), modèles de `30-ressources/templates/` ?
+   5. Où sont les informations nécessaires : fiches du vault, connecteurs (email, agenda…), modèles de `30-ressources/templates/` ? Pour chaque connecteur cité, retiens la **capacité** qui correspond, d'après `../../connecteurs/resolution.md` (par rapport au dossier de cette skill) : par exemple `agenda.lire`, `mail.brouillon`. Ainsi la recette marchera dans Claude comme dans Codex.
    6. Quelle phrase diras-tu pour la lancer ?
 
-3. **Montrer le brouillon** de la recette, selon le schéma du plugin (`../../schemas/recette.md`, par rapport au dossier de cette skill) : en-tête plat (`type: recette`, `declencheur`, `cree` = date du jour, `domaine` si évident), puis un titre `# <Titre de la recette>`, puis `## Objectif`, `## Règles`, `## Étapes`, `## Ce que tu ne fais jamais`. Annonce aussi la ligne que tu ajouteras dans « Mes recettes ». Corrige jusqu'à l'accord : il vaut pour le fichier et pour sa ligne.
+3. **Montrer le brouillon** de la recette, selon le schéma du plugin (`../../schemas/recette.md`, par rapport au dossier de cette skill) : en-tête plat (`type: recette`, `declencheur`, `cree` = date du jour, `domaine` si évident, `capacites` si elle utilise des connecteurs, par exemple `capacites: agenda.lire, mail.brouillon`) ; dans les étapes, nomme la capacité à côté du connecteur (« lis l'agenda du jour (capacité `agenda.lire`) ») et dis quoi faire si elle manque, puis un titre `# <Titre de la recette>`, puis `## Objectif`, `## Règles`, `## Étapes`, `## Ce que tu ne fais jamais`. Annonce aussi la ligne que tu ajouteras dans « Mes recettes ». Corrige jusqu'à l'accord : il vaut pour le fichier et pour sa ligne.
 
-4. **Écrire la recette, après accord**, dans `30-ressources/recettes/<nom>.md`. Nom court, en minuscules avec tirets. Le nom ne peut pas être celui d'une commande de l'AIOS (`bilan`, `brief`, `capture`, `creer-recette`, `demarrer`, `etat-projet`, `importer`, `lire`, `mettre-a-jour`) : dans ce cas, propose un autre nom. De même si le nom est déjà pris dans le vault (une autre recette, une fiche, une note comme `ma-voix`) : le lien `[[nom]]` serait ambigu.
+4. **Écrire la recette, après accord**, dans `30-ressources/recettes/<nom>.md`. Nom court, en minuscules avec tirets. Le nom ne peut pas être celui d'une commande de l'AIOS (`bilan`, `brief`, `capture`, `coder`, `concevoir`, `creer-extension`, `creer-recette`, `demarrer`, `etat-projet`, `feature`, `importer`, `lier-depot`, `lire`, `mettre-a-jour`, `suivi-code`, `taches`) : dans ce cas, propose un autre nom. De même si le nom est déjà pris dans le vault (une autre recette, une fiche, une note comme `ma-voix`) : le lien `[[nom]]` serait ambigu.
 
 5. **L'inscrire dans `AGENTS.md`.** Ajoute dans la section `## Mes recettes` la ligne :
 

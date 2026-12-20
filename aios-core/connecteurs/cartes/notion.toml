@@ -1,0 +1,26 @@
+# Notion : outils du connecteur, par moteur.
+# Préfixe Codex à confirmer par essai.
+service = "Notion"
+
+[moteurs.claude]
+prefixes = ["mcp__claude_ai_Notion__"]
+
+[moteurs.codex]
+prefixes = ["mcp__codex_apps__notion__"]
+
+[outils]
+notion-search = "notes.lire"
+notion-fetch = "notes.lire"
+notion-get-comments = "notes.lire"
+notion-get-users = "notes.lire"
+notion-get-teams = "notes.lire"
+notion-query-data-sources = "notes.lire"
+notion-list-pages = "notes.lire"
+notion-create-pages = "notes.creer"
+notion-create-database = "notes.creer"
+notion-create-comment = "notes.creer"
+notion-duplicate-page = "notes.creer"
+notion-update-page = "notes.modifier"
+notion-update-data-source = "notes.modifier"
+notion-move-pages = "notes.modifier"
+notion-delete-pages = "notes.supprimer"

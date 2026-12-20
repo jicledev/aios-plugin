@@ -1,0 +1,78 @@
+# Catalogue des capacités de l'AIOS.
+# Une capacité dit ce dont une recette a besoin, indépendamment de l'outil qui la rend.
+# Identifiant : domaine.action. Sensibilité, comme le garde-fou :
+#   lecture, creation          -> libres
+#   modification, sensible     -> accord demandé dans Claude ; refus dans Codex et en mode automatique
+# Conception : docs/superpowers/specs/2026-12-18-couche-connecteurs-design.md
+
+# --- Agenda ---
+[agenda.lire]
+description = "Lister, chercher ou lire des événements et des agendas ; proposer un créneau"
+sensibilite = "lecture"
+
+[agenda.creer]
+description = "Créer un événement (il s'affiche aussitôt et invite ses participants)"
+sensibilite = "sensible"
+
+[agenda.modifier]
+description = "Modifier un événement existant"
+sensibilite = "modification"
+
+[agenda.repondre]
+description = "Accepter ou refuser une invitation (l'organisateur est prévenu)"
+sensibilite = "sensible"
+
+[agenda.supprimer]
+description = "Supprimer un événement"
+sensibilite = "sensible"
+
+# --- Mail ---
+[mail.lire]
+description = "Chercher, lister ou lire des messages, des fils et des libellés"
+sensibilite = "lecture"
+
+[mail.brouillon]
+description = "Créer, modifier ou lister un brouillon (rien ne part)"
+sensibilite = "creation"
+
+[mail.classer]
+description = "Poser ou retirer un libellé, marquer comme spam (réversible, invisible pour les autres)"
+sensibilite = "creation"
+
+[mail.envoyer]
+description = "Envoyer, répondre, transférer (le message part)"
+sensibilite = "sensible"
+
+[mail.supprimer]
+description = "Mettre à la corbeille ou supprimer un message ou un brouillon"
+sensibilite = "sensible"
+
+# --- Notes (Notion et équivalents) ---
+[notes.lire]
+description = "Chercher ou lire des pages, des bases, des commentaires"
+sensibilite = "lecture"
+
+[notes.creer]
+description = "Créer une page, une base, un commentaire, ou dupliquer une page"
+sensibilite = "creation"
+
+[notes.modifier]
+description = "Modifier, déplacer ou renommer ce qui existe"
+sensibilite = "modification"
+
+[notes.supprimer]
+description = "Supprimer ou mettre à la corbeille"
+sensibilite = "sensible"
+
+# --- Documents (extension drive-local, lot 2) ---
+[docs.lire]
+description = "Lire un document (PDF, Word…) en texte"
+sensibilite = "lecture"
+
+[docs.lister]
+description = "Lister les documents en attente de lecture (boîte a-lire du Drive)"
+sensibilite = "lecture"
+
+[docs.infos]
+description = "Format, nombre de pages et présence de texte d'un document"
+sensibilite = "lecture"

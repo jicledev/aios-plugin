@@ -2,6 +2,8 @@
 name: importer
 description: Fait entrer du contenu existant dans le vault AIOS (dossier de notes, fichiers texte, pages Notion, liste collée), puis propose de le ranger par lots. À utiliser quand l'utilisateur dit « importe », « récupère mes notes », « migre mon Notion ».
 argument-hint: "<chemin d'un dossier, lien Notion, ou rien pour coller du texte>"
+metadata:
+  aios-capacites-optionnelles: "notes.lire"
 ---
 
 # Importer du contenu existant
@@ -14,7 +16,7 @@ Tu fais entrer du contenu existant dans le vault, **sans jamais toucher à la so
 
 1. **Identifier la source.**
    - Un dossier local : liste les `.md` et `.txt` (sous-dossiers inclus) et annonce leur nombre.
-   - Des pages Notion : utilise le connecteur Notion en **lecture seule** (recherche, lecture de pages) ; demande lesquelles importer s'il y en a beaucoup.
+   - Des pages Notion : utilise le connecteur Notion en **lecture seule** (recherche, lecture de pages), c'est-à-dire seulement les outils de la capacité `notes.lire` que donne `../../connecteurs/resolution.md` (par rapport au dossier de cette skill) ; demande lesquelles importer s'il y en a beaucoup. Si aucun outil de `notes.lire` n'est là, dis que Notion n'est pas connecté dans cette app et propose une autre source.
    - Du texte collé dans la conversation : découpe-le en éléments distincts (une idée, un projet, une note = un élément).
    - Si l'utilisateur ne précise pas, demande-lui laquelle de ces sources.
 2. **Copier dans la zone d'import.** Crée `00-inbox/import-AAAA-MM-JJ/` et copies-y chaque élément en Markdown, en gardant le nom d'origine (converti en minuscules avec tirets). Pour Notion, ajoute en tête du fichier la ligne `Source : <lien de la page>`. Annonce combien d'éléments ont été importés.

@@ -1,0 +1,7 @@
+# Extension livrée avec le moteur : les documents du Google Drive local (boîte a-lire).
+# Elle s'appuie sur outils/documents.py, que les recettes appellent aussi directement.
+nom = "drive-local"
+version = "0.1.0"
+description = "Lire les documents (PDF, Word) de la boîte a-lire du Google Drive"
+dependances = ["pypdf", "python-docx"]
+secrets = []

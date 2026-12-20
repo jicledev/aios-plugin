@@ -19,6 +19,49 @@
             "type": "command",
             "command": "bash \"${CLAUDE_PLUGIN_ROOT}/scripts/sauvegarde.sh\"",
             "commandWindows": "$c = @(); try { $e = & git --exec-path 2>$null; if ($e) { $c += Split-Path (Split-Path (Split-Path $e)) } } catch {}; $g = (Get-Command git -ErrorAction SilentlyContinue).Source; if ($g) { $d = Split-Path $g; $c += Split-Path $d; $c += Split-Path (Split-Path $d) }; $c += Join-Path \"$env:ProgramFiles\" 'Git'; $c += Join-Path \"$env:LOCALAPPDATA\" 'Programs\\Git'; $b = $c | Where-Object { $_ } | ForEach-Object { Join-Path $_ 'bin\\bash.exe' } | Where-Object { Test-Path $_ } | Select-Object -First 1; if (-not $b) { exit 0 }; $env:AIOS_MOTEUR = 'codex'; & $b \"${CLAUDE_PLUGIN_ROOT}/scripts/sauvegarde.sh\"; exit $LASTEXITCODE"
+          },
+          {
+            "type": "command",
+            "command": "bash \"${CLAUDE_PLUGIN_ROOT}/scripts/fin-session.sh\"",
+            "commandWindows": "$c = @(); try { $e = & git --exec-path 2>$null; if ($e) { $c += Split-Path (Split-Path (Split-Path $e)) } } catch {}; $g = (Get-Command git -ErrorAction SilentlyContinue).Source; if ($g) { $d = Split-Path $g; $c += Split-Path $d; $c += Split-Path (Split-Path $d) }; $c += Join-Path \"$env:ProgramFiles\" 'Git'; $c += Join-Path \"$env:LOCALAPPDATA\" 'Programs\\Git'; $b = $c | Where-Object { $_ } | ForEach-Object { Join-Path $_ 'bin\\bash.exe' } | Where-Object { Test-Path $_ } | Select-Object -First 1; if (-not $b) { exit 0 }; $env:AIOS_MOTEUR = 'codex'; & $b \"${CLAUDE_PLUGIN_ROOT}/scripts/fin-session.sh\"; exit $LASTEXITCODE"
+          }
+        ]
+      }
+    ],
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash \"${CLAUDE_PLUGIN_ROOT}/scripts/fin-session.sh\"",
+            "commandWindows": "$c = @(); try { $e = & git --exec-path 2>$null; if ($e) { $c += Split-Path (Split-Path (Split-Path $e)) } } catch {}; $g = (Get-Command git -ErrorAction SilentlyContinue).Source; if ($g) { $d = Split-Path $g; $c += Split-Path $d; $c += Split-Path (Split-Path $d) }; $c += Join-Path \"$env:ProgramFiles\" 'Git'; $c += Join-Path \"$env:LOCALAPPDATA\" 'Programs\\Git'; $b = $c | Where-Object { $_ } | ForEach-Object { Join-Path $_ 'bin\\bash.exe' } | Where-Object { Test-Path $_ } | Select-Object -First 1; if (-not $b) { exit 0 }; $env:AIOS_MOTEUR = 'codex'; & $b \"${CLAUDE_PLUGIN_ROOT}/scripts/fin-session.sh\"; exit $LASTEXITCODE"
+          },
+          {
+            "type": "command",
+            "command": "bash \"${CLAUDE_PLUGIN_ROOT}/scripts/taches.sh\"",
+            "commandWindows": "$c = @(); try { $e = & git --exec-path 2>$null; if ($e) { $c += Split-Path (Split-Path (Split-Path $e)) } } catch {}; $g = (Get-Command git -ErrorAction SilentlyContinue).Source; if ($g) { $d = Split-Path $g; $c += Split-Path $d; $c += Split-Path (Split-Path $d) }; $c += Join-Path \"$env:ProgramFiles\" 'Git'; $c += Join-Path \"$env:LOCALAPPDATA\" 'Programs\\Git'; $b = $c | Where-Object { $_ } | ForEach-Object { Join-Path $_ 'bin\\bash.exe' } | Where-Object { Test-Path $_ } | Select-Object -First 1; if (-not $b) { exit 0 }; $env:AIOS_MOTEUR = 'codex'; & $b \"${CLAUDE_PLUGIN_ROOT}/scripts/taches.sh\"; exit $LASTEXITCODE"
+          }
+        ]
+      }
+    ],
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash \"${CLAUDE_PLUGIN_ROOT}/scripts/fin-session.sh\"",
+            "commandWindows": "$c = @(); try { $e = & git --exec-path 2>$null; if ($e) { $c += Split-Path (Split-Path (Split-Path $e)) } } catch {}; $g = (Get-Command git -ErrorAction SilentlyContinue).Source; if ($g) { $d = Split-Path $g; $c += Split-Path $d; $c += Split-Path (Split-Path $d) }; $c += Join-Path \"$env:ProgramFiles\" 'Git'; $c += Join-Path \"$env:LOCALAPPDATA\" 'Programs\\Git'; $b = $c | Where-Object { $_ } | ForEach-Object { Join-Path $_ 'bin\\bash.exe' } | Where-Object { Test-Path $_ } | Select-Object -First 1; if (-not $b) { exit 0 }; $env:AIOS_MOTEUR = 'codex'; & $b \"${CLAUDE_PLUGIN_ROOT}/scripts/fin-session.sh\"; exit $LASTEXITCODE"
+          }
+        ]
+      }
+    ],
+    "SessionEnd": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash \"${CLAUDE_PLUGIN_ROOT}/scripts/fin-session.sh\"",
+            "commandWindows": "$c = @(); try { $e = & git --exec-path 2>$null; if ($e) { $c += Split-Path (Split-Path (Split-Path $e)) } } catch {}; $g = (Get-Command git -ErrorAction SilentlyContinue).Source; if ($g) { $d = Split-Path $g; $c += Split-Path $d; $c += Split-Path (Split-Path $d) }; $c += Join-Path \"$env:ProgramFiles\" 'Git'; $c += Join-Path \"$env:LOCALAPPDATA\" 'Programs\\Git'; $b = $c | Where-Object { $_ } | ForEach-Object { Join-Path $_ 'bin\\bash.exe' } | Where-Object { Test-Path $_ } | Select-Object -First 1; if (-not $b) { exit 0 }; $env:AIOS_MOTEUR = 'codex'; & $b \"${CLAUDE_PLUGIN_ROOT}/scripts/fin-session.sh\"; exit $LASTEXITCODE"
           }
         ]
       }

@@ -69,3 +69,14 @@ trouver_vault() {
   done
   return 1
 }
+
+# json_chaine <texte> : affiche <texte> en chaîne JSON, guillemets compris. Sans sous-processus.
+json_chaine() {
+  local s="$1"
+  s="${s//\\/\\\\}"
+  s="${s//\"/\\\"}"
+  s="${s//$'\n'/\\n}"
+  s="${s//$'\r'/\\r}"
+  s="${s//$'\t'/\\t}"
+  printf '"%s"' "$s"
+}

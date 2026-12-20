@@ -1,0 +1,12 @@
+# Serveur MCP « aios » du plugin : un outil par capacité du catalogue (docs.lire -> docs_lire).
+# Le serveur refuse lui-même les capacités gardées dans un moteur qui ne sait pas demander
+# (double verrou) ; la table du garde-fou les garde en plus dans Claude.
+# Préfixe Codex à confirmer par essai.
+service = "AIOS (extensions)"
+toutes_capacites = true
+
+[moteurs.claude]
+prefixes = ["mcp__plugin_aios_aios__"]
+
+[moteurs.codex]
+prefixes = ["mcp__aios__"]

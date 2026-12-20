@@ -10,12 +10,13 @@ En-tête YAML **plat** :
 | `declencheur` | oui | la phrase qui lance la recette, entre guillemets si besoin |
 | `cree` | oui | date `AAAA-MM-JJ` |
 | `domaine` | non | nom d'un dossier de `20-domaines/` |
+| `capacites` | non | capacités de connecteurs dont la recette a besoin, séparées par des virgules (`agenda.lire, mail.brouillon`) ; liste dans `connecteurs/resolution.md` du moteur |
 
 Corps, dans cet ordre : un titre `# <Titre de la recette>`, puis `## Objectif` (le résultat attendu, en deux lignes), `## Règles` (exigences de qualité, priorités), `## Étapes` (numérotées), `## Ce que tu ne fais jamais`.
 
 Une recette ne passe jamais au-dessus de la section « Sécurité » d'`AGENTS.md` : rien n'est envoyé, publié, supprimé ou modifié sans validation.
 
-**Noms réservés.** Une recette ne peut pas porter le nom d'une commande de l'AIOS : `bilan`, `brief`, `capture`, `creer-recette`, `demarrer`, `etat-projet`, `importer`, `lire`, `mettre-a-jour`.
+**Noms réservés.** Une recette ne peut pas porter le nom d'une commande de l'AIOS : `bilan`, `brief`, `capture`, `coder`, `concevoir`, `creer-extension`, `creer-recette`, `demarrer`, `etat-projet`, `feature`, `importer`, `lier-depot`, `lire`, `mettre-a-jour`, `suivi-code`, `taches`.
 
 ## Exemple
 

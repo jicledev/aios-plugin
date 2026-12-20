@@ -1,0 +1,41 @@
+# Gmail : outils du connecteur, par moteur.
+# Noms Codex vérifiés par essai le 2026-11-14 (docs/essai-codex.md) pour send_message,
+# create_draft et search_threads ; les autres suivent le même schéma.
+service = "Gmail"
+
+[moteurs.claude]
+prefixes = ["mcp__claude_ai_Gmail__"]
+
+[moteurs.codex]
+prefixes = ["mcp__codex_apps__gmail__"]
+
+# update_message_labels n'est pas listé : son nom (update) le fait garder par l'heuristique,
+# et la table ne peut pas assouplir le garde-fou.
+
+[outils]
+search_threads = "mail.lire"
+get_thread = "mail.lire"
+get_message = "mail.lire"
+list_labels = "mail.lire"
+download_gmail_attachment = "mail.lire"
+list_drafts = "mail.brouillon"
+get_draft = "mail.brouillon"
+create_draft = "mail.brouillon"
+update_draft = "mail.brouillon"
+label_message = "mail.classer"
+unlabel_message = "mail.classer"
+label_thread = "mail.classer"
+unlabel_thread = "mail.classer"
+
+create_label = "mail.classer"
+mark_message_spam = "mail.classer"
+unmark_message_spam = "mail.classer"
+mark_thread_spam = "mail.classer"
+unmark_thread_spam = "mail.classer"
+send_message = "mail.envoyer"
+send_email = "mail.envoyer"
+reply = "mail.envoyer"
+forward = "mail.envoyer"
+trash_message = "mail.supprimer"
+trash_thread = "mail.supprimer"
+delete_draft = "mail.supprimer"

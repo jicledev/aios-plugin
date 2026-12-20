@@ -1,5 +1,8 @@
 {
   "permissions": {
+    "allow": [
+      "Bash(uv run --script *taches.py*)"
+    ],
     "ask": [],
     "deny": [
       "Bash(git push --force*)",
@@ -16,5 +19,8 @@
       "Bash(rm *)",
       "Bash(rm -rf*)"
     ]
+  },
+  "worktree": {
+    "bgIsolation": "none"
   }
 }

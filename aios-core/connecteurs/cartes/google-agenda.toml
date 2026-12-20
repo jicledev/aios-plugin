@@ -1,0 +1,20 @@
+# Google Agenda : outils du connecteur, par moteur.
+# Préfixe Codex à confirmer par essai (même schéma que Gmail).
+service = "Google Agenda"
+
+[moteurs.claude]
+prefixes = ["mcp__claude_ai_Google_Calendar__"]
+
+[moteurs.codex]
+prefixes = ["mcp__codex_apps__google_calendar__"]
+
+[outils]
+list_calendars = "agenda.lire"
+list_events = "agenda.lire"
+search_events = "agenda.lire"
+get_event = "agenda.lire"
+suggest_time = "agenda.lire"
+create_event = "agenda.creer"
+update_event = "agenda.modifier"
+respond_to_event = "agenda.repondre"
+delete_event = "agenda.supprimer"

@@ -7,6 +7,23 @@ Ce fichier est lu par la commande `demarrer` quand elle est relancée sur un vau
 
 Les versions sont listées de la plus récente à la plus ancienne.
 
+## 0.11.0
+
+**Règles ajoutées**
+- Section « Sources de vérité », juste après la puce « **Coder depuis le vault** » : la puce « **Suivi des features de code** ». Elle présente `.aios/features/` dans les dépôts, les commandes `concevoir`, `feature` et `suivi-code`, et le miroir `## Features` des fiches projet.
+- Section « Sources de vérité », juste après la puce « **Suivi des features de code** » : la puce « **Tâches en arrière-plan** ». Elle fait passer par `taches` pour lancer, suivre et ranger les demandes longues qui tournent en tâche de fond.
+
+**Phrases remplacées**
+- Aucune.
+
+## 0.10.0
+
+**Règles ajoutées**
+- Section « Sources de vérité », juste après la puce « **Projets avec du code** » : la puce « **Coder depuis le vault** ». Elle fait passer par `lier-depot` pour relier un dépôt et par `coder` pour travailler dessus, la session restant dans le vault.
+
+**Phrases remplacées**
+- Aucune.
+
 ## 0.9.1
 
 **Règles ajoutées**
