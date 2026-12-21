@@ -1,11 +1,19 @@
 # Règles d'AGENTS.md — ce qui a changé, version par version
 
-Ce fichier est lu par la commande `demarrer` quand elle est relancée sur un vault déjà installé. Il lui permet de proposer les règles qui manquent à l'`AGENTS.md` du vault, sans deviner.
+Ce fichier est lu par la commande `verifier` (lancée après une mise à jour, ou par `demarrer` sur un vault déjà installé). Il lui permet de proposer les règles qui manquent à l'`AGENTS.md` du vault, sans deviner.
 
 - **Règles ajoutées** : à proposer si le vault ne les a pas. Leur texte exact est dans `template/AGENTS.md`.
 - **Phrases remplacées** : une phrase du vault identique à un « Ancien » peut être remplacée par le « Nouveau ». Toute autre phrase qui diffère du template appartient à l'utilisateur : on n'y touche pas.
 
 Les versions sont listées de la plus récente à la plus ancienne.
+
+## 0.13.0
+
+**Règles ajoutées**
+- Aucune (nouvelle commande `verifier` : après une mise à jour, elle vérifie la configuration du vault à la place d'une relance de `demarrer`).
+
+**Phrases remplacées**
+- Aucune.
 
 ## 0.12.0
 

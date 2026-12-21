@@ -12,7 +12,7 @@ Pour **activer** l'option, fais « À chaque relance », puis « Le réglage ».
 
 ## À chaque relance
 
-1. **L'outil `uv`, à chaque relance.** Il est normalement installé par l'étape 1 bis de `demarrer` ; vérifie-le quand même. Lance `uv --version`, même si les documents sont déjà réglés. S'il manque (sur macOS ou Linux, installe-le comme le dit `uv.md`), annonce : « Pour lire tes documents, j'installe un petit outil gratuit (uv), qui fait tourner les programmes de lecture de l'AIOS. Windows va te demander de l'autoriser. » Puis lance :
+1. **L'outil `uv`, à chaque relance.** Il est normalement installé par la vérification (`verifier`, étape 2) ; vérifie-le quand même. Lance `uv --version`, même si les documents sont déjà réglés. S'il manque (sur macOS ou Linux, installe-le comme le dit `uv.md`), annonce : « Pour lire tes documents, j'installe un petit outil gratuit (uv), qui fait tourner les programmes de lecture de l'AIOS. Windows va te demander de l'autoriser. » Puis lance :
    ```
    winget install --id astral-sh.uv -e
    ```

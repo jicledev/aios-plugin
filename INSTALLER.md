@@ -40,7 +40,7 @@ Tu installes l'AIOS pour une personne qui n'est peut-être pas technique. Règle
 
    **c. Python.** Lance `uv python install 3.12` (avec le chemin complet de uv si besoin). uv télécharge Python pour l'AIOS, sans toucher à un Python déjà présent sur l'ordinateur : l'utilisateur n'a pas à l'installer.
 
-   **d. Un échec** à l'une de ces étapes : explique-le en une phrase. Pour Git, arrête-toi là (l'AIOS ne peut pas protéger le vault sans lui). Pour uv ou Python, continue : tout le reste de l'AIOS marche, et `/aios:demarrer` réessaiera.
+   **d. Un échec** à l'une de ces étapes : explique-le en une phrase. Pour Git, arrête-toi là (l'AIOS ne peut pas protéger le vault sans lui). Pour uv ou Python, continue : tout le reste de l'AIOS marche, et `/aios:verifier` réessaiera.
 
    **e. Git ou uv vient d'être installé** : l'app ne les voit qu'après un redémarrage. Dis à l'utilisateur : « Ferme complètement l'app (Claude ou ChatGPT/Codex), rouvre-la, ouvre une session sur ce même dossier et recolle la même phrase. Je reprendrai là où on en est. » Arrête-toi là. C'est le seul redémarrage de l'installation : à la relance, ces vérifications passent sans rien dire.
 
@@ -91,8 +91,8 @@ Tu installes l'AIOS pour une personne qui n'est peut-être pas technique. Règle
 
 ## Mettre à jour l'AIOS
 
-- **Le moteur est installé**, c'est-à-dire que la commande `/aios:mettre-a-jour` existe dans cette session : demande à l'utilisateur de taper `/aios:mettre-a-jour`, ou de dire « mets à jour l'AIOS ». Une fois la nouvelle version activée, fais-lui taper `/aios:demarrer` : il reconnaîtra le vault et n'ajoutera que ce que la nouvelle version demande, avec son accord.
-- **Le dossier est un vault mais le moteur n'est pas installé** sur cet ordinateur (nouvel ordinateur, réinstallation) : suis la section « Claude Code » ci-dessus. À l'étape 6, `/aios:demarrer` reconnaîtra le vault existant et n'ajoutera que ce qui manque.
+- **Le moteur est installé**, c'est-à-dire que la commande `/aios:mettre-a-jour` existe dans cette session : demande à l'utilisateur de taper `/aios:mettre-a-jour`, ou de dire « mets à jour l'AIOS ». Une fois la nouvelle version activée, l'AIOS lance de lui-même la vérification (`/aios:verifier`) : elle n'ajoute que ce que la nouvelle version demande, avec son accord. Inutile de relancer `/aios:demarrer`.
+- **Le dossier est un vault mais le moteur n'est pas installé** sur cet ordinateur (nouvel ordinateur, réinstallation) : suis la section « Claude Code » ci-dessus. À l'étape 6, `/aios:demarrer` reconnaîtra le vault existant et lancera seulement la vérification, qui n'ajoute que ce qui manque.
 
 ## Codex
 
@@ -104,7 +104,7 @@ Si tu es Codex (l'app ChatGPT « Powered by Codex »), suis cette section à la 
 4. **Ouvre une nouvelle conversation** sur ce dossier (le projet du vault) : le moteur ne sert qu'à partir de là.
 5. **Lance l'installation du vault.** Dans cette nouvelle conversation, l'utilisateur tape `$aios:demarrer`. Explique ce qui va suivre : quelques questions, puis le vault est prêt (une dizaine de minutes).
 
-**Le dossier contient déjà `.aios-vault`** (vault installé avec Claude, ouvert pour la première fois dans Codex) : fais seulement les étapes 1 à 4, puis `$aios:demarrer`, qui reconnaîtra le vault et n'ajoutera que la partie Codex (les protections). Rien de son contenu ne change.
+**Le dossier contient déjà `.aios-vault`** (vault installé avec Claude, ouvert pour la première fois dans Codex) : fais seulement les étapes 1 à 4, puis `$aios:verifier`, qui n'ajoutera que la partie Codex (les protections). Rien de son contenu ne change.
 
 **Une limite à annoncer honnêtement** : dans Codex, le garde-fou ne peut pas demander l'accord de l'utilisateur, il bloque donc toute action sensible (envoyer, publier, supprimer, modifier ce qui existe), même confirmée. Codex peut préparer des brouillons ; l'envoi se fait dans l'app concernée ou depuis Claude.
 

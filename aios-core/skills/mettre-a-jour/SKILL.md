@@ -47,7 +47,7 @@ L'app n'a pas de commande pour cela : tu guides l'utilisateur, une étape à la 
 
 ### Dans les deux cas
 
-5. **Nouveautés du vault.** Rappelle que la mise à jour ne modifie jamais son vault. Si la version a changé, recommande de relancer `/aios:demarrer` (ou `$aios:demarrer` dans Codex) une fois la nouvelle version activée, et dis pourquoi : une nouvelle version peut avoir besoin d'un outil de plus (comme uv pour les extensions) ou de réglages nouveaux. Il reconnaîtra le vault, installera ce qui manque, n'ajoutera que ce qui manque au vault (par exemple les nouvelles règles d'`AGENTS.md`) et demandera son accord à chaque fois. Son contenu ne bouge pas. Si l'utilisateur a recopié son `AGENTS.md` dans les instructions d'un projet sur claude.ai, `demarrer` lui proposera aussi de recoller le nouveau texte quand l'`AGENTS.md` a changé : un projet claude.ai ne lit pas le vault, et seul l'utilisateur peut modifier ses instructions.
+5. **Vérifier la configuration.** Rappelle que la mise à jour ne modifie jamais son vault. Si la version a changé, dis ce qui va suivre : une nouvelle version peut avoir besoin d'un outil de plus (comme uv pour les extensions), de réglages nouveaux, ou de nouvelles règles d'`AGENTS.md`. Une fois la nouvelle version activée, l'AIOS s'en aperçoit tout seul à son message suivant et lance la vérification (`/aios:verifier`, `$aios:verifier` dans Codex) : elle complète seulement ce qui manque, en demandant son accord à chaque fois, sans reposer les questions du profil. Son contenu ne bouge pas. S'il préfère, il peut aussi la lancer lui-même en disant « vérifie l'AIOS ». Inutile de relancer `demarrer`. Ne lance pas la vérification toi-même dans cette session : tant que la nouvelle version n'est pas activée, c'est l'ancienne qui répondrait.
 
 ## Ce que tu ne fais jamais
 
@@ -55,3 +55,4 @@ L'app n'a pas de commande pour cela : tu guides l'utilisateur, une étape à la 
 - Installer ou mettre à jour depuis une autre source que `aios-marketplace`.
 - Désinstaller le plugin ou retirer une source de plugins.
 - Toucher à d'autres plugins que `aios`.
+- Lancer la vérification avant que la nouvelle version soit activée.

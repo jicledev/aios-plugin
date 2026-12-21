@@ -10,6 +10,9 @@
 # - SessionStart : propose de relire la session notée, une seule fois ; et, si l'AGENTS.md
 #   est recopié dans les instructions d'un projet claude.ai (`projet-claude: oui` dans
 #   .aios-vault), signale qu'il a changé depuis la dernière copie, une fois par version.
+# - SessionStart et UserPromptSubmit : si le moteur a changé de version depuis la dernière
+#   vérification du vault (ligne `verifie:` de .aios-vault), demande de lancer la skill
+#   verifier, une seule fois par version (UserPromptSubmit couvre /reload-plugins).
 # Ne s'applique que dans un vault AIOS versionné. Toujours code 0.
 ICI="${BASH_SOURCE[0]%/*}"
 . "$ICI/lib.sh"
@@ -79,14 +82,38 @@ instructions_projet_claude() { # consigne si l'AGENTS.md a changé depuis sa cop
   printf '%s' "Instructions du projet Claude AIOS : l'AGENTS.md du vault a changé depuis sa dernière copie dans les instructions du projet claude.ai de l'utilisateur, qui ne lit pas le vault. Dans ta première réponse, après avoir répondu à la demande, propose en une ligne de préparer le nouveau texte à recoller. Si l'utilisateur accepte, suis la section « Copier » du fichier options/projet-claude.md de la skill demarrer. S'il refuse ou ignore la proposition, n'en reparle pas."
 }
 
+version_moteur() { # version du plugin qui tourne, lue dans son manifeste
+  local f="$ICI/../.claude-plugin/plugin.json" l
+  [ -f "$f" ] || return 1
+  l="$(grep -m1 '"version"' "$f")" || return 1
+  l="${l#*\"version\"*:*\"}"; l="${l%%\"*}"
+  [ -n "$l" ] && printf '%s' "$l"
+}
+
+verification_a_faire() { # consigne si le vault n'a pas été vérifié pour la version du moteur
+  [ -f "$vault/.aios-vault" ] || return 0
+  local version signale fichier="$vault/.git/aios-verification-signalee"
+  version="$(version_moteur)" || return 0
+  [ "$(ligne_vault verifie)" = "$version" ] && return 0
+  # Vault posé par cette version : demarrer fait la vérification lui-même.
+  [ "$(ligne_vault installe)" = "$version" ] && return 0
+  signale=""; [ -f "$fichier" ] && read -r signale <"$fichier"
+  [ "$signale" = "$version" ] && return 0
+  printf '%s\n' "$version" >"$fichier"
+  printf '%s' "Mise à jour AIOS : le moteur est en version $version et ce vault n'a pas encore été vérifié pour elle. Après avoir répondu à la demande de l'utilisateur, annonce en une ligne que tu vérifies que sa configuration est à jour avec cette version, puis suis la skill verifier (/aios:verifier dans Claude Code, \$aios:verifier dans Codex). Si l'utilisateur est déjà en train de lancer demarrer ou verifier, ou s'il refuse, n'en parle pas."
+}
+
 case "$evenement" in
   UserPromptSubmit)
     json_extraire "$entree" prompt
     n=$((n + 1))
+    contexte="$(verification_a_faire)"
     if phrase_de_fin "$JSON_VAL"; then
       v="$n"
-      printf '{"hookSpecificOutput":{"hookEventName":"UserPromptSubmit","additionalContext":%s}}\n' \
-        "$(json_chaine "Fin de session AIOS : l'utilisateur termine. Après avoir répondu à son message, $CONSIGNE")"
+      contexte="${contexte:+$contexte }Fin de session AIOS : l'utilisateur termine. Après avoir répondu à son message, $CONSIGNE"
+    fi
+    if [ -n "$contexte" ]; then
+      printf '{"hookSpecificOutput":{"hookEventName":"UserPromptSubmit","additionalContext":%s}}\n' "$(json_chaine "$contexte")"
     fi
     ecrire_etat
     ;;
@@ -110,6 +137,8 @@ case "$evenement" in
     json_extraire "$entree" source
     [ "$JSON_VAL" = "compact" ] && exit 0
     contexte="$(instructions_projet_claude)"
+    verif="$(verification_a_faire)"
+    contexte="${contexte:+$contexte${verif:+ }}$verif"
     if [ ! -f "$marque" ]; then
       sortir_session_start "$contexte"
       exit 0

@@ -19,7 +19,7 @@ Commandes : `capacites` (ce qui est chargé, et les problèmes), `appeler <capac
 ## Étapes
 
 1. **Vérifier qu'une extension est la bonne réponse.**
-   - Lance `uv --version`. S'il manque, dis que l'outil des extensions n'est pas installé et propose de relancer `/aios:demarrer` (`$aios:demarrer` dans Codex), qui l'installe. Arrête-toi là.
+   - Lance `uv --version`. S'il manque, dis que l'outil des extensions n'est pas installé et propose de lancer `/aios:verifier` (`$aios:verifier` dans Codex), qui l'installe. Arrête-toi là.
    - Lis `../../connecteurs/resolution.md` et regarde tes outils : si un connecteur de l'app (Gmail, Agenda, Notion…) rend déjà ce que l'utilisateur veut, dis-le et propose plutôt de le brancher dans l'app. Une extension sert seulement là où rien n'existe.
    - Si c'est une marche à suivre et pas un accès à un service, c'est une recette : propose `/aios:creer-recette` (`$aios:creer-recette`).
 

@@ -16,7 +16,7 @@ Corps, dans cet ordre : un titre `# <Titre de la recette>`, puis `## Objectif` (
 
 Une recette ne passe jamais au-dessus de la section « Sécurité » d'`AGENTS.md` : rien n'est envoyé, publié, supprimé ou modifié sans validation.
 
-**Noms réservés.** Une recette ne peut pas porter le nom d'une commande de l'AIOS : `bilan`, `brief`, `capture`, `coder`, `concevoir`, `creer-extension`, `creer-recette`, `demarrer`, `etat-projet`, `feature`, `importer`, `lier-depot`, `lire`, `mettre-a-jour`, `suivi-code`, `taches`.
+**Noms réservés.** Une recette ne peut pas porter le nom d'une commande de l'AIOS : `bilan`, `brief`, `capture`, `coder`, `concevoir`, `creer-extension`, `creer-recette`, `demarrer`, `etat-projet`, `feature`, `importer`, `lier-depot`, `lire`, `mettre-a-jour`, `suivi-code`, `taches`, `verifier`.
 
 ## Exemple
 
