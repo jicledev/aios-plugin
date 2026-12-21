@@ -62,3 +62,4 @@ Une recette demande une **capacité** ; ce fichier dit quels outils la rendent. 
 
 - `brief` : agenda.lire
 - `importer` : notes.lire
+- `meta` : reseaux.comptes, reseaux.lire, reseaux.chiffres, reseaux.publier, reseaux.supprimer

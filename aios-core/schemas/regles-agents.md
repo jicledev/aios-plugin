@@ -7,6 +7,14 @@ Ce fichier est lu par la commande `verifier` (lancée après une mise à jour, o
 
 Les versions sont listées de la plus récente à la plus ancienne.
 
+## 0.14.0
+
+**Règles ajoutées**
+- Aucune (nouvelle commande `meta` : porte d'entrée de l'extension meta dans le menu `/`).
+
+**Phrases remplacées**
+- Aucune.
+
 ## 0.13.1
 
 **Règles ajoutées**

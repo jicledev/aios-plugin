@@ -56,7 +56,7 @@ Ensuite, reprends « 1. Déjà branché ? », point 2 : la liste de ses Pages do
 ## 4. Conclure
 
 En trois lignes au plus :
-- ce que je sais faire maintenant : « montre mes comptes Meta », « les chiffres de ma Page », « prépare un post Instagram avec ces photos » ; chaque publication te sera montrée et demandera ton accord ;
+- ce que je sais faire maintenant : « montre mes comptes Meta », « les chiffres de ma Page », « prépare un post Instagram avec ces photos », ou `/aios:meta` (`$aios:meta` dans Codex) pour tout voir ; chaque publication te sera montrée et demandera ton accord ;
 - les limites : Instagram ne sait pas programmer un post (je le publie à l'heure voulue, par une tâche programmée si tu veux), et un post Instagram se supprime dans l'application ;
 - « Ferme puis rouvre l'app sur ce dossier si les outils réseaux n'apparaissent pas encore. »
 
