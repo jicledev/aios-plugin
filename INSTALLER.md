@@ -91,7 +91,7 @@ Tu installes l'AIOS pour une personne qui n'est peut-être pas technique. Règle
 
 ## Mettre à jour l'AIOS
 
-- **Le moteur est installé**, c'est-à-dire que la commande `/aios:mettre-a-jour` existe dans cette session : demande à l'utilisateur de taper `/aios:mettre-a-jour`, ou de dire « mets à jour l'AIOS ». Une fois la nouvelle version activée, l'AIOS lance de lui-même la vérification (`/aios:verifier`) : elle n'ajoute que ce que la nouvelle version demande, avec son accord. Inutile de relancer `/aios:demarrer`.
+- **Le moteur est installé**, c'est-à-dire que la commande `/aios:mettre-a-jour` existe dans cette session : demande à l'utilisateur de taper `/aios:mettre-a-jour`, ou de dire « mets à jour le vault ». Une fois la nouvelle version activée, l'AIOS lance de lui-même la vérification (`/aios:verifier`) : elle n'ajoute que ce que la nouvelle version demande, avec son accord. Inutile de relancer `/aios:demarrer`.
 - **Le dossier est un vault mais le moteur n'est pas installé** sur cet ordinateur (nouvel ordinateur, réinstallation) : suis la section « Claude Code » ci-dessus. À l'étape 6, `/aios:demarrer` reconnaîtra le vault existant et lancera seulement la vérification, qui n'ajoute que ce qui manque.
 
 ## Codex

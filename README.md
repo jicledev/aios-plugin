@@ -57,7 +57,7 @@ Claude vérifie que le dossier est vide, puis que les petits outils de l'AIOS so
 
 ## Mettre à jour l'AIOS
 
-Ouvre une session sur ton vault et dis simplement à Claude : **« mets à jour l'AIOS »**. Ton contenu n'est jamais modifié par une mise à jour.
+Ouvre une session sur ton vault et dis simplement à Claude : **« mets à jour le vault »** (ou « vérifie les mises à jour du vault », ou « mets à jour l'AIOS »). Claude met le moteur à jour, te fait taper `/reload-plugins` s'il y a une nouvelle version, puis vérifie ton vault et ne complète que ce qui manque, avec ton accord. Ton contenu n'est jamais effacé ni réécrit.
 
 ## Si ça bloque
 
