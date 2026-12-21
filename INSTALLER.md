@@ -70,13 +70,20 @@ Tu installes l'AIOS pour une personne qui n'est peut-être pas technique. Règle
    Si l'une des deux répond que c'est déjà fait (source déjà déclarée, AIOS déjà installé), ce n'est pas une erreur : continue. Le moteur sera mis à jour plus tard avec « mets à jour l'AIOS ».
    Si l'app de bureau ne reconnaît pas `/plugin`, guide-le dans le menu : bouton **+** à côté de la zone de message, **Plugins**, puis ajoute la source `jicledev/aios-plugin` et installe **aios**.
 
-4. **Active le moteur.** Il ne sert qu'après un rechargement, et tu ne peux pas le lancer toi-même. Demande à l'utilisateur de taper :
+4. **Rends l'AIOS disponible sur le compte Claude.** Ce que tu viens d'installer ne vaut que pour cet ordinateur. Pour que les commandes de l'AIOS marchent aussi sur claude.ai (projets, sessions dans le cloud, app mobile), l'utilisateur l'ajoute une fois à son compte. Tu ne peux pas le faire à sa place : guide-le une étape à la fois.
+   - « Ouvre https://claude.ai/customize/plugins dans ton navigateur, connecté à ton compte Claude. »
+   - « Ajoute une source de plugins et saisis : `jicledev/aios-plugin`. »
+   - « Le plugin **aios** apparaît : installe-le, et vérifie qu'il est bien **activé**. »
+
+   Ajoute que cela ne crée pas de doublon sur cet ordinateur : la copie installée ici reste celle qui sert. Si l'utilisateur ne veut pas, ou n'utilise Claude que sur cet ordinateur, passe : rien d'autre n'en dépend, il pourra le faire plus tard. S'il l'a déjà fait (second vault, réinstallation), passe aussi.
+
+5. **Active le moteur.** Il ne sert qu'après un rechargement, et tu ne peux pas le lancer toi-même. Demande à l'utilisateur de taper :
    ```
    /reload-plugins
    ```
    S'il préfère, il peut aussi fermer la session et en rouvrir une nouvelle sur le même dossier.
 
-5. **Lance l'installation du vault.** Une fois le rechargement fait, demande à l'utilisateur de taper :
+6. **Lance l'installation du vault.** Une fois le rechargement fait, demande à l'utilisateur de taper :
    ```
    /aios:demarrer
    ```
@@ -85,7 +92,7 @@ Tu installes l'AIOS pour une personne qui n'est peut-être pas technique. Règle
 ## Mettre à jour l'AIOS
 
 - **Le moteur est installé**, c'est-à-dire que la commande `/aios:mettre-a-jour` existe dans cette session : demande à l'utilisateur de taper `/aios:mettre-a-jour`, ou de dire « mets à jour l'AIOS ». Une fois la nouvelle version activée, fais-lui taper `/aios:demarrer` : il reconnaîtra le vault et n'ajoutera que ce que la nouvelle version demande, avec son accord.
-- **Le dossier est un vault mais le moteur n'est pas installé** sur cet ordinateur (nouvel ordinateur, réinstallation) : suis la section « Claude Code » ci-dessus. À l'étape 5, `/aios:demarrer` reconnaîtra le vault existant et n'ajoutera que ce qui manque.
+- **Le dossier est un vault mais le moteur n'est pas installé** sur cet ordinateur (nouvel ordinateur, réinstallation) : suis la section « Claude Code » ci-dessus. À l'étape 6, `/aios:demarrer` reconnaîtra le vault existant et n'ajoutera que ce qui manque.
 
 ## Codex
 

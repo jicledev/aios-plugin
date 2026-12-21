@@ -40,6 +40,8 @@ C'est tout. Les petits outils dont l'AIOS a besoin (Git pour la sauvegarde, uv e
 6. **Si Claude te demande de taper quelque chose**, par exemple `/reload-plugins`, tape-le exactement comme indiqué.
 7. **Réponds aux questions** de Claude sur toi, tes activités et tes projets. Compte une dizaine de minutes. À la fin, ton vault est prêt.
 
+> **Tu veux aussi l'AIOS sur claude.ai** (projets, sessions dans le cloud, app mobile) ? Pendant l'installation, Claude te propose de l'ajouter une fois à ton compte : sur https://claude.ai/customize/plugins, ajoute la source `jicledev/aios-plugin`, puis installe et active **aios**. Ton ordinateur garde sa propre copie : pas de doublon.
+
 > **Tu utilises Claude Code dans un terminal plutôt que dans l'app ?** Crée le dossier de la même façon, ouvre un terminal dans ce dossier, tape `claude`, puis colle la même phrase.
 
 > **Tu utilises Codex (l'app ChatGPT) ?** Le même vault marche aussi dans Codex, même si tu l'as installé avec Claude.
