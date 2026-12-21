@@ -1,6 +1,6 @@
 {
   "name": "aios",
-  "version": "0.11.2",
+  "version": "0.11.3",
   "description": "AIOS — ton système d'exploitation IA : un vault de fichiers texte qui donne à Claude ta mémoire, tes règles et tes recettes.",
   "skills": "./skills/",
   "hooks": "./hooks/hooks.json",

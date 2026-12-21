@@ -7,7 +7,9 @@
 #   demande la vérification. Une fois, jamais en boucle (stop_hook_active).
 # - SessionEnd : la fenêtre se ferme, l'IA ne peut plus parler. S'il reste des messages
 #   non vérifiés, la session est notée pour la suivante.
-# - SessionStart : propose de relire la session notée, une seule fois.
+# - SessionStart : propose de relire la session notée, une seule fois ; et, si l'AGENTS.md
+#   est recopié dans les instructions d'un projet claude.ai (`projet-claude: oui` dans
+#   .aios-vault), signale qu'il a changé depuis la dernière copie, une fois par version.
 # Ne s'applique que dans un vault AIOS versionné. Toujours code 0.
 ICI="${BASH_SOURCE[0]%/*}"
 . "$ICI/lib.sh"
@@ -49,6 +51,34 @@ phrase_de_fin() { # <message> : code 0 si l'utilisateur annonce qu'il s'arrête
   return 1
 }
 
+sortir_session_start() { # <contexte> : rien si vide
+  [ -n "$1" ] || return 0
+  printf '{"hookSpecificOutput":{"hookEventName":"SessionStart","additionalContext":%s}}\n' "$(json_chaine "$1")"
+}
+
+ligne_vault() { # <clé> : valeur de la ligne « clé: valeur » de .aios-vault
+  local l
+  while IFS= read -r l || [ -n "$l" ]; do
+    l="${l%$'\r'}"
+    case "$l" in "$1:"*) l="${l#"$1:"}"; printf '%s' "${l#"${l%%[! ]*}"}"; return 0 ;; esac
+  done <"$vault/.aios-vault"
+  return 1
+}
+
+instructions_projet_claude() { # consigne si l'AGENTS.md a changé depuis sa copie dans le projet claude.ai
+  [ -f "$vault/.aios-vault" ] && [ -f "$vault/AGENTS.md" ] || return 0
+  [ "$(ligne_vault projet-claude)" = "oui" ] || return 0
+  local empreinte copie signale fichier="$vault/.git/aios-projet-claude-signale"
+  empreinte="$(git -C "$vault" hash-object AGENTS.md 2>/dev/null)" || return 0
+  [ -n "$empreinte" ] || return 0
+  copie="$(ligne_vault projet-claude-copie)"
+  [ "$empreinte" = "$copie" ] && return 0
+  signale=""; [ -f "$fichier" ] && read -r signale <"$fichier"
+  [ "$empreinte" = "$signale" ] && return 0
+  printf '%s\n' "$empreinte" >"$fichier"
+  printf '%s' "Instructions du projet Claude AIOS : l'AGENTS.md du vault a changé depuis sa dernière copie dans les instructions du projet claude.ai de l'utilisateur, qui ne lit pas le vault. Dans ta première réponse, après avoir répondu à la demande, propose en une ligne de préparer le nouveau texte à recoller. Si l'utilisateur accepte, suis la section « Copier » du fichier options/projet-claude.md de la skill demarrer. S'il refuse ou ignore la proposition, n'en reparle pas."
+}
+
 case "$evenement" in
   UserPromptSubmit)
     json_extraire "$entree" prompt
@@ -79,7 +109,11 @@ case "$evenement" in
   SessionStart)
     json_extraire "$entree" source
     [ "$JSON_VAL" = "compact" ] && exit 0
-    [ -f "$marque" ] || exit 0
+    contexte="$(instructions_projet_claude)"
+    if [ ! -f "$marque" ]; then
+      sortir_session_start "$contexte"
+      exit 0
+    fi
     json_extraire "$entree" transcript_path; actuel="$JSON_VAL"
     quand=""; combien=""; historique=""
     while IFS= read -r ligne; do
@@ -91,9 +125,11 @@ case "$evenement" in
     done <"$marque"
     mv -f "$marque" "$vault/.git/aios-relu"
     # Une session reprise n'est pas « la précédente » : rien à proposer.
-    [ -n "$historique" ] && [ "$historique" != "$actuel" ] && [ -f "$(chemin_unix "$historique")" ] || exit 0
-    printf '{"hookSpecificOutput":{"hookEventName":"SessionStart","additionalContext":%s}}\n' \
-      "$(json_chaine "Session précédente AIOS : la session du $quand s'est fermée sans vérification de fin ($combien messages non vérifiés). Son historique est dans le fichier $historique. Dans ta première réponse, après avoir répondu à la demande, propose en une ligne de la relire pour ranger ce qui manque. Si l'utilisateur accepte, lis seulement les messages texte de l'utilisateur et tes réponses (pas les résultats d'outils), puis $CONSIGNE S'il refuse ou ignore la proposition, n'en reparle pas.")"
+    if [ -n "$historique" ] && [ "$historique" != "$actuel" ] && [ -f "$(chemin_unix "$historique")" ]; then
+      relire="Session précédente AIOS : la session du $quand s'est fermée sans vérification de fin ($combien messages non vérifiés). Son historique est dans le fichier $historique. Dans ta première réponse, après avoir répondu à la demande, propose en une ligne de la relire pour ranger ce qui manque. Si l'utilisateur accepte, lis seulement les messages texte de l'utilisateur et tes réponses (pas les résultats d'outils), puis $CONSIGNE S'il refuse ou ignore la proposition, n'en reparle pas."
+      contexte="${contexte:+$contexte }$relire"
+    fi
+    sortir_session_start "$contexte"
     ;;
 esac
 exit 0

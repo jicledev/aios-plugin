@@ -1,6 +1,6 @@
 ---
 name: demarrer
-description: Installe et personnalise un vault AIOS, puis active ses options à la demande. À utiliser au premier lancement dans un dossier vide, ou quand l'utilisateur dit « démarrer », « mettre à jour mon AGENTS.md », « refaire mon profil », « changer l'heure de mon brief », « active le brief », « je veux le brief du matin », « sauvegarde en ligne », « active les documents » ou « active le rappel du bilan ».
+description: Installe et personnalise un vault AIOS, puis active ses options à la demande. À utiliser au premier lancement dans un dossier vide, ou quand l'utilisateur dit « démarrer », « mettre à jour mon AGENTS.md », « mettre à jour mes instructions de projet », « refaire mon profil », « changer l'heure de mon brief », « active le brief », « je veux le brief du matin », « sauvegarde en ligne », « active les documents » ou « active le rappel du bilan ».
 argument-hint: "(aucun)"
 ---
 
@@ -70,6 +70,8 @@ $b = $c | Where-Object { $_ } | ForEach-Object { Join-Path $_ 'bin\bash.exe' } |
    - Liste les domaines et projets en `[[liens]]` dans `AGENTS.md`.
    - Pour un vault neuf, ajoute à `.aios-vault` la ligne `regles: <version du moteur>` (version lue dans `../../.claude-plugin/plugin.json`), sans toucher aux autres lignes : ses règles sont celles de cette version.
 
+4 bis. **Instructions d'un projet Claude**, à chaque lancement, vault neuf ou relance, une fois l'`AGENTS.md` écrit ou mis à niveau. Un projet sur claude.ai ne lit pas l'`AGENTS.md` du vault : l'utilisateur en recopie le texte dans les instructions du projet. Lis `options/projet-claude.md` (dans le dossier de cette skill) et suis-le : il pose la question une seule fois, puis, si l'utilisateur a un tel projet et que l'`AGENTS.md` a changé depuis la dernière copie, prépare le nouveau texte et le guide pour le recoller. Si la ligne `projet-claude: non` est dans `.aios-vault`, passe sans rien dire.
+
 5. **Verrouiller les connecteurs.**
    - Parcours la liste des outils MCP (`mcp__…`) disponibles dans cette session. Retiens ceux que le garde-fou du plugin juge sensibles, avec la même règle que `../../scripts/garde.sh` (lis-le) : dans la partie du nom après le dernier `__`, découpée en mots (camelCase, `_`, `-`, `.`), un mot de `VERBES_SENSIBLES`, ou, à défaut, l'un des mots de `SOUS_CHAINES` collé à d'autres (ex. `sendemail`). S'y ajoutent les modifications : un mot de `VERBES_MODIFICATION`, sauf si le nom contient le mot `draft` ou `drafts` (un brouillon reste libre), si un mot de `VERBES_LECTURE` vient avant (c'est une lecture), ou si c'est un outil de l'app Claude elle-même (serveur `ccd_…`, par exemple `mcp__ccd_turn__update_plan`) : ceux-là n'entrent dans la liste que pour leurs verbes sensibles. S'y ajoute enfin la création d'un événement d'agenda : un mot de `VERBES_CREATION` dans un nom qui contient aussi un mot de `NOMS_AGENDA` (par exemple `create_event`), avec les mêmes exemptions de brouillon et de lecture. S'y ajoutent enfin les outils que `../../scripts/garde-table.txt` (une ligne `outil<TAB>sensibilité<TAB>capacité`) déclare `modification` ou `sensible` : le garde-fou les garde aussi, même si leur nom ne le trahit pas.
    - **Dans Claude Code :**
@@ -127,6 +129,7 @@ Quand l'utilisateur demande une option dans un vault déjà installé, ne refais
 | « sauvegarde en ligne » | `options/github.md` |
 | « active les documents » | `options/documents.md` |
 | « importe mes notes » | `options/importer.md` |
+| « mets à jour mes instructions de projet », « recopie mon AGENTS.md dans mon projet Claude » | `options/projet-claude.md` |
 
 Une option déjà refusée (`brief: non`, `rappel: non`, `github: non`, `import: non`, `documents: aucun`) ou reportée (`…-plus-tard:`) s'active de la même façon : le fichier de l'option remplace sa ligne dans `.aios-vault`.
 

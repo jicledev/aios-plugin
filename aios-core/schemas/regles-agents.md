@@ -7,6 +7,14 @@ Ce fichier est lu par la commande `demarrer` quand elle est relancée sur un vau
 
 Les versions sont listées de la plus récente à la plus ancienne.
 
+## 0.11.3
+
+**Règles ajoutées**
+- Aucune (`demarrer` propose de recopier l'AGENTS.md dans les instructions d'un projet claude.ai et le rappelle quand il change).
+
+**Phrases remplacées**
+- Aucune.
+
 ## 0.11.2
 
 **Règles ajoutées**
