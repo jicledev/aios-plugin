@@ -76,3 +76,24 @@ sensibilite = "lecture"
 [docs.infos]
 description = "Format, nombre de pages et présence de texte d'un document"
 sensibilite = "lecture"
+
+# --- Réseaux sociaux (extension meta : Pages Facebook et comptes Instagram) ---
+[reseaux.comptes]
+description = "Lister les Pages, les comptes Instagram et les comptes pub accessibles"
+sensibilite = "lecture"
+
+[reseaux.lire]
+description = "Lire les derniers posts et les posts programmés d'un compte"
+sensibilite = "lecture"
+
+[reseaux.chiffres]
+description = "Abonnés et chiffres des derniers posts (portée, vues, j'aime)"
+sensibilite = "lecture"
+
+[reseaux.publier]
+description = "Publier ou programmer un post ou une story (visible de tous)"
+sensibilite = "sensible"
+
+[reseaux.supprimer]
+description = "Supprimer un post publié ou programmé"
+sensibilite = "sensible"

@@ -7,6 +7,14 @@ Ce fichier est lu par la commande `demarrer` quand elle est relancée sur un vau
 
 Les versions sont listées de la plus récente à la plus ancienne.
 
+## 0.12.0
+
+**Règles ajoutées**
+- Aucune (nouvelle extension `meta` livrée avec le moteur : Pages Facebook et comptes Instagram, capacités `reseaux.*`).
+
+**Phrases remplacées**
+- Aucune.
+
 ## 0.11.3
 
 **Règles ajoutées**

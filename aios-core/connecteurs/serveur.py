@@ -78,7 +78,7 @@ def construire_serveur(registre):
 
     serveur = MCPServer(
         "aios",
-        instructions="Capacités des extensions AIOS (documents du Drive…). "
+        instructions="Capacités des extensions AIOS (documents du Drive, Pages Facebook et Instagram…). "
         "L'outil `capacites` dit ce qui est disponible dans cette session.",
     )
 

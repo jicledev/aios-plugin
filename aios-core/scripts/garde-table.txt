@@ -17,6 +17,11 @@ mcp__aios__notes_creer	creation	notes.creer
 mcp__aios__notes_lire	lecture	notes.lire
 mcp__aios__notes_modifier	modification	notes.modifier
 mcp__aios__notes_supprimer	sensible	notes.supprimer
+mcp__aios__reseaux_chiffres	lecture	reseaux.chiffres
+mcp__aios__reseaux_comptes	lecture	reseaux.comptes
+mcp__aios__reseaux_lire	lecture	reseaux.lire
+mcp__aios__reseaux_publier	sensible	reseaux.publier
+mcp__aios__reseaux_supprimer	sensible	reseaux.supprimer
 mcp__claude_ai_Gmail__create_draft	creation	mail.brouillon
 mcp__claude_ai_Gmail__create_label	creation	mail.classer
 mcp__claude_ai_Gmail__delete_draft	sensible	mail.supprimer
@@ -132,3 +137,8 @@ mcp__plugin_aios_aios__notes_creer	creation	notes.creer
 mcp__plugin_aios_aios__notes_lire	lecture	notes.lire
 mcp__plugin_aios_aios__notes_modifier	modification	notes.modifier
 mcp__plugin_aios_aios__notes_supprimer	sensible	notes.supprimer
+mcp__plugin_aios_aios__reseaux_chiffres	lecture	reseaux.chiffres
+mcp__plugin_aios_aios__reseaux_comptes	lecture	reseaux.comptes
+mcp__plugin_aios_aios__reseaux_lire	lecture	reseaux.lire
+mcp__plugin_aios_aios__reseaux_publier	sensible	reseaux.publier
+mcp__plugin_aios_aios__reseaux_supprimer	sensible	reseaux.supprimer

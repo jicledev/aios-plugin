@@ -47,6 +47,16 @@ Une recette demande une **capacité** ; ce fichier dit quels outils la rendent. 
   extension AIOS drive-local : `docs_lister`.
 - **docs.infos** (lecture) — Format, nombre de pages et présence de texte d'un document.
   extension AIOS drive-local : `docs_infos`.
+- **reseaux.comptes** (lecture) — Lister les Pages, les comptes Instagram et les comptes pub accessibles.
+  extension AIOS meta : `reseaux_comptes`.
+- **reseaux.lire** (lecture) — Lire les derniers posts et les posts programmés d'un compte.
+  extension AIOS meta : `reseaux_lire`.
+- **reseaux.chiffres** (lecture) — Abonnés et chiffres des derniers posts (portée, vues, j'aime).
+  extension AIOS meta : `reseaux_chiffres`.
+- **reseaux.publier** (sensible) — Publier ou programmer un post ou une story (visible de tous).
+  extension AIOS meta : `reseaux_publier`.
+- **reseaux.supprimer** (sensible) — Supprimer un post publié ou programmé.
+  extension AIOS meta : `reseaux_supprimer`.
 
 ## Capacités citées par les commandes de l'AIOS
 

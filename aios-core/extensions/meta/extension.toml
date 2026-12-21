@@ -1,0 +1,8 @@
+# Extension livrée avec le moteur : les Pages Facebook et les comptes Instagram professionnels
+# de l'utilisateur, par l'API Graph de Meta. Aucun compte n'est écrit ici : l'extension
+# retrouve ceux auxquels le jeton META_TOKEN donne accès.
+nom = "meta"
+version = "0.1.0"
+description = "Publier sur ses Pages Facebook et comptes Instagram, et lire leurs chiffres (API Meta)"
+dependances = []
+secrets = ["META_TOKEN"]

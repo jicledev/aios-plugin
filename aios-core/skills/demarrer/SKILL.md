@@ -1,6 +1,6 @@
 ---
 name: demarrer
-description: Installe et personnalise un vault AIOS, puis active ses options à la demande. À utiliser au premier lancement dans un dossier vide, ou quand l'utilisateur dit « démarrer », « mettre à jour mon AGENTS.md », « mettre à jour mes instructions de projet », « refaire mon profil », « changer l'heure de mon brief », « active le brief », « je veux le brief du matin », « sauvegarde en ligne », « active les documents » ou « active le rappel du bilan ».
+description: Installe et personnalise un vault AIOS, puis active ses options à la demande. À utiliser au premier lancement dans un dossier vide, ou quand l'utilisateur dit « démarrer », « mettre à jour mon AGENTS.md », « mettre à jour mes instructions de projet », « refaire mon profil », « changer l'heure de mon brief », « active le brief », « je veux le brief du matin », « sauvegarde en ligne », « active les documents » « active le rappel du bilan », « branche mes comptes Meta » ou « je veux publier sur Facebook ou Instagram ».
 argument-hint: "(aucun)"
 ---
 
@@ -129,9 +129,10 @@ Quand l'utilisateur demande une option dans un vault déjà installé, ne refais
 | « sauvegarde en ligne » | `options/github.md` |
 | « active les documents » | `options/documents.md` |
 | « importe mes notes » | `options/importer.md` |
+| « branche mes comptes Meta », « je veux publier sur Facebook ou Instagram » | `options/meta.md` |
 | « mets à jour mes instructions de projet », « recopie mon AGENTS.md dans mon projet Claude » | `options/projet-claude.md` |
 
-Une option déjà refusée (`brief: non`, `rappel: non`, `github: non`, `import: non`, `documents: aucun`) ou reportée (`…-plus-tard:`) s'active de la même façon : le fichier de l'option remplace sa ligne dans `.aios-vault`.
+Une option déjà refusée (`brief: non`, `rappel: non`, `github: non`, `import: non`, `documents: aucun`, `meta: non`) ou reportée (`…-plus-tard:`) s'active de la même façon : le fichier de l'option remplace sa ligne dans `.aios-vault`.
 
 Si le dossier courant n'est pas un vault (pas de `.aios-vault`), commence par le socle.
 
