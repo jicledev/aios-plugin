@@ -70,12 +70,12 @@ Tu installes l'AIOS pour une personne qui n'est peut-être pas technique. Règle
    Si l'une des deux répond que c'est déjà fait (source déjà déclarée, AIOS déjà installé), ce n'est pas une erreur : continue. Le moteur sera mis à jour plus tard avec « mets à jour l'AIOS ».
    Si l'app de bureau ne reconnaît pas `/plugin`, guide-le dans le menu : bouton **+** à côté de la zone de message, **Plugins**, puis ajoute la source `jicledev/aios-plugin` et installe **aios**.
 
-4. **Rends l'AIOS disponible sur le compte Claude.** Ce que tu viens d'installer ne vaut que pour cet ordinateur. Pour que les commandes de l'AIOS marchent aussi sur claude.ai (projets, sessions dans le cloud, app mobile), l'utilisateur l'ajoute une fois à son compte. Tu ne peux pas le faire à sa place : guide-le une étape à la fois.
+4. **Rends l'AIOS disponible sur le compte Claude.** Ce que tu viens d'installer ne vaut que pour Claude Code sur cet ordinateur (« Installé localement »). Les projets Claude ne le voient pas, même ouverts dans l'app de ce même ordinateur : pour que les commandes de l'AIOS y marchent, comme sur claude.ai et dans les sessions dans le cloud, l'utilisateur l'ajoute une fois à son compte. Cette étape s'oublie facilement : pose toujours la question « Utilises-tu les projets Claude, ou claude.ai ? », et si oui, fais-la maintenant. Tu ne peux pas le faire à sa place : guide-le une étape à la fois.
    - « Ouvre https://claude.ai/customize/plugins dans ton navigateur, connecté à ton compte Claude. »
-   - « Ajoute une source de plugins et saisis : `jicledev/aios-plugin`. »
+   - « Clique sur **Ajouter**, en haut à droite, choisis d'ajouter une source depuis un dépôt (en anglais : **Add marketplace**, puis **Add from a repository**), et saisis : `jicledev/aios-plugin`. »
    - « Le plugin **aios** apparaît : installe-le, et vérifie qu'il est bien **activé**. »
 
-   Ajoute que cela ne crée pas de doublon sur cet ordinateur : la copie installée ici reste celle qui sert. Si l'utilisateur ne veut pas, ou n'utilise Claude que sur cet ordinateur, passe : rien d'autre n'en dépend, il pourra le faire plus tard. S'il l'a déjà fait (second vault, réinstallation), passe aussi.
+   Ajoute que cela ne crée pas de doublon sur cet ordinateur : la copie installée ici reste celle qui sert. Si l'utilisateur ne veut pas, ou n'utilise ni les projets Claude ni claude.ai, passe : rien d'autre n'en dépend, il pourra le faire plus tard. S'il l'a déjà fait (second vault, réinstallation), passe aussi.
 
 5. **Active le moteur.** Il ne sert qu'après un rechargement, et tu ne peux pas le lancer toi-même. Demande à l'utilisateur de taper :
    ```

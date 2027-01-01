@@ -40,8 +40,7 @@ C'est tout. Les petits outils dont l'AIOS a besoin (Git pour la sauvegarde, uv e
 5. **Laisse-toi guider.** Claude va te demander quelques autorisations. Il te dit avant chacune à quoi elle sert : tu peux accepter. S'il manque un outil sur ton ordinateur, Claude l'installe, puis te demande de fermer et rouvrir l'app et de recoller la même phrase : il reprend là où il en était.
 6. **Si Claude te demande de taper quelque chose**, par exemple `/reload-plugins`, tape-le exactement comme indiqué.
 7. **Réponds aux questions** de Claude sur toi, tes activités et tes projets. Compte une dizaine de minutes. À la fin, ton vault est prêt.
-
-> **Tu veux aussi l'AIOS sur claude.ai** (projets, sessions dans le cloud, app mobile) ? Pendant l'installation, Claude te propose de l'ajouter une fois à ton compte : sur https://claude.ai/customize/plugins, ajoute la source `jicledev/aios-plugin`, puis installe et active **aios**. Ton ordinateur garde sa propre copie : pas de doublon.
+8. **Tu utilises les projets Claude ? Ajoute aussi l'AIOS à ton compte.** L'installation ci-dessus ne vaut que pour l'onglet **Code** de cet ordinateur. Sans cette étape, les commandes `/aios:…` n'apparaissent pas dans tes projets : suis [L'AIOS dans les projets Claude](#laios-dans-les-projets-claude).
 
 > **Tu utilises Claude Code dans un terminal plutôt que dans l'app ?** Crée le dossier de la même façon, ouvre un terminal dans ce dossier, tape `claude`, puis colle la même phrase.
 
@@ -51,6 +50,18 @@ C'est tout. Les petits outils dont l'AIOS a besoin (Git pour la sauvegarde, uv e
 > 3. Ouvre une nouvelle conversation sur le dossier de ton vault et tape `$aios:demarrer`.
 >
 > Dans Codex, les commandes s'écrivent `$aios:…` au lieu de `/aios:…`. Par sécurité, Codex ne peut rien envoyer, publier, supprimer ni modifier à ta place : il crée, ou prépare un brouillon, et tu l'envoies toi-même. **Après chaque mise à jour**, l'ancre jaune revient : réapprouve ces deux protections.
+
+## L'AIOS dans les projets Claude
+
+**À faire une fois par compte Claude**, si tu veux les commandes `/aios:…` dans tes projets ou sur claude.ai. Même si l'AIOS marche déjà dans l'onglet **Code**, cette étape reste nécessaire : il y a deux installations, une sur ton ordinateur et une sur ton compte.
+
+1. Ouvre https://claude.ai/customize/plugins, connecté à ton compte Claude.
+2. Clique sur **Ajouter**, en haut à droite, puis choisis d'ajouter une source depuis un dépôt (« Add from a repository » en anglais).
+3. Saisis `jicledev/aios-plugin` et valide.
+4. Installe **aios**, et vérifie qu'il est bien **activé**.
+5. Ouvre une nouvelle discussion dans ton projet et tape `/aios` : les commandes apparaissent.
+
+**Comment savoir si c'est déjà fait ?** Cherche « aios » sur cette même page. S'il porte seulement la mention **« Installé localement »**, il n'est que sur ton ordinateur : fais les étapes ci-dessus. Ton ordinateur garde sa propre copie, il n'y a pas de doublon.
 
 ## Ce qui se passe pendant l'installation
 
@@ -63,6 +74,7 @@ Ouvre une session sur ton vault et dis simplement à Claude : **« mets à jour 
 ## Si ça bloque
 
 - Décris le problème à Claude avec tes mots : il est là pour t'aider.
+- **Les commandes `/aios:…` n'apparaissent pas dans un projet Claude**, alors qu'elles marchent dans l'onglet **Code** : l'AIOS n'est pas encore sur ton compte. Suis [L'AIOS dans les projets Claude](#laios-dans-les-projets-claude).
 - Si Claude n'arrive pas à installer **Git** tout seul :
   - **Windows** : installe-le depuis https://git-scm.com/download/win en gardant les options par défaut ;
   - **Mac** : accepte la fenêtre qui propose d'installer les « outils de ligne de commande » ;

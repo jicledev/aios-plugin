@@ -7,6 +7,14 @@ Ce fichier est lu par la commande `verifier` (lancée après une mise à jour, o
 
 Les versions sont listées de la plus récente à la plus ancienne.
 
+## 0.14.1
+
+**Règles ajoutées**
+- Aucune (la notice explique comment ajouter l'AIOS à son compte pour les projets Claude).
+
+**Phrases remplacées**
+- Aucune.
+
 ## 0.14.0
 
 **Règles ajoutées**
